@@ -1,0 +1,3063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弦影向量：几何秘境 — 高中三角函数与向量肉鸽卡牌游戏</title>
+  <style>
+
+    /* Zero-dependency utility & reset styles for standalone offline browser play */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.5; }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-50 { z-index: 50; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-full { grid-column: 1 / -1; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mx-2 { margin-left: 0.5rem; margin-right: 0.5rem; }
+    .ml-1\.5 { margin-left: 0.375rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.2 { padding-top: 0.05rem; padding-bottom: 0.05rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-8 { width: 2rem; }
+    .w-10 { width: 2.5rem; }
+    .w-full { width: 100%; }
+    .h-2 { height: 0.5rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-10 { height: 2.5rem; }
+    .h-full { height: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-h-\[126px\] { min-height: 126px; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-h-\[88vh\] { max-height: 88vh; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .underline { text-decoration: underline; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .opacity-65 { opacity: 0.65; }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-85 { opacity: 0.85; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+    .cursor-help { cursor: help; }
+    .transition-all { transition: all 150ms ease; }
+    .transition-colors { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline !important; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:gap-4 { gap: 1rem; }
+      .sm\:w-36 { width: 9rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .md\:col-span-5 { grid-column: span 5 / span 5; }
+      .md\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #e11d48;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #162033;
+        --border: #263449;
+        --card-border: #1e293b;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #f1f5f9;
+        --accent: #38bdf8;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --chart-1: #38bdf8;
+        --chart-2: #34d399;
+        --chart-3: #fbbf24;
+        --chart-4: #fb7185;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+    .surface-subtle {
+      background-color: var(--content);
+      border: 1px solid var(--card-border);
+    }
+    .game-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, opacity 150ms ease, border-color 150ms ease;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-card:hover:not(:disabled) {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.25);
+    }
+    .game-card:active:not(:disabled) {
+      transform: translateY(-2px) scale(0.985);
+    }
+    .game-card:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .card-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .math-expr {
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      transition: filter 150ms ease, transform 120ms ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .option-btn {
+      background-color: var(--content);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateX(2px);
+    }
+    .map-node-active {
+      animation: nodePulse 2s infinite;
+    }
+    @keyframes nodePulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent); }
+      50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 0%, transparent); }
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideIn 220ms ease-out forwards;
+    }
+    .bar-fill {
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop {
+      background-color: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(3px);
+    }
+  </style>
+</head>
+<body class="antialiased text-sm">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-4 min-w-0">
+    <!-- Persistent Top Bar (hidden on title screen) -->
+    <header id="hud" class="hidden surface-card rounded-xl px-3 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3 min-w-0">
+        <div class="flex items-center gap-1.5 font-semibold text-sm">
+          <span style="color: var(--error)">♥</span>
+          <span id="hud-hp" class="tabular-nums">75 / 75</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+          <span style="color: var(--warning)">◈</span>
+          <span id="hud-gold" class="tabular-nums font-medium text-[var(--foreground)]">40</span>
+        </div>
+        <div class="text-xs px-2 py-0.5 rounded-md surface-subtle text-[var(--muted-foreground)]">
+          第 <span id="hud-floor" class="font-semibold text-[var(--foreground)]">1</span> 层 · <span id="hud-chapter">弧度之林</span>
+        </div>
+        <div id="hud-relics" class="flex items-center gap-1.5 flex-wrap"></div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-deck" class="btn-secondary rounded-lg px-2.5 py-1.5 text-xs font-medium flex items-center gap-1" title="查看牌库">
+          <span>牌库</span>
+          <span id="hud-deck-count" class="tabular-nums opacity-80">10</span>
+        </button>
+        <button id="btn-formulas" class="btn-secondary rounded-lg px-2.5 py-1.5 text-xs font-medium" title="高中三角函数与向量公式速查">
+          公式手册
+        </button>
+        <button id="btn-mistakes" class="btn-secondary rounded-lg px-2.5 py-1.5 text-xs font-medium flex items-center gap-1" title="查看与重练本局错题">
+          <span>错题本</span>
+          <span id="hud-mistake-badge" class="hidden px-1.5 py-0.2 rounded-full text-xs font-bold" style="background-color: var(--error); color: var(--primary-foreground);">0</span>
+        </button>
+        <button id="btn-sound" class="btn-secondary rounded-lg px-2.5 py-1.5 text-xs font-medium" title="开关合成音效">
+          音效: 开
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Screen Mount -->
+    <main id="screen-root" class="min-w-0"></main>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =========================================================================
+       1. SOUND SYNTHESIZER (Pure Web Audio API, zero external dependencies)
+       ========================================================================= */
+    const Sound = (() => {
+      let ctx = null;
+      let enabled = true;
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function tone(freq, duration = 0.12, type = 'sine', vol = 0.08, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+      return {
+        get enabled() { return enabled; },
+        toggle() { enabled = !enabled; return enabled; },
+        click() { tone(520, 0.06, 'triangle', 0.05); },
+        correct(combo = 1) {
+          const base = 440 * Math.pow(1.06, Math.min(combo, 8));
+          tone(base, 0.13, 'sine', 0.08, 0);
+          tone(base * 1.25, 0.16, 'triangle', 0.08, 0.07);
+          tone(base * 1.5, 0.22, 'sine', 0.07, 0.14);
+        },
+        wrong() {
+          tone(220, 0.14, 'sawtooth', 0.05, 0);
+          tone(185, 0.2, 'sawtooth', 0.05, 0.1);
+        },
+        hit() {
+          tone(160, 0.1, 'square', 0.06, 0);
+          tone(110, 0.14, 'triangle', 0.07, 0.04);
+        },
+        shield() {
+          tone(340, 0.12, 'sine', 0.06, 0);
+          tone(510, 0.16, 'sine', 0.06, 0.06);
+        },
+        victory() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.22, 'triangle', 0.08, i * 0.09));
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. MATH QUESTION BANK (48 rigorously verified High School Trig & Vector Qs)
+       ========================================================================= */
+    const TOPIC_META = {
+      trig_basic: { name: '弧度与三角基础', short: '三角基础', colorVar: '--chart-1' },
+      trig_transform: { name: '诱导、图像与变换', short: '恒等图像', colorVar: '--chart-2' },
+      vector: { name: '平面向量运算', short: '平面向量', colorVar: '--chart-3' },
+      comprehensive: { name: '解三角形与综合', short: '三角综合', colorVar: '--chart-4' }
+    };
+
+    const QUESTION_BANK = [
+      // --- Tier 1: trig_basic (12 questions) ---
+      {
+        id: 'tb01', topic: 'trig_basic', tier: 1, tag: '弧度制',
+        q: '将角度 150° 化为弧度制，结果是？',
+        options: ['5π/6', '2π/3', '3π/4', '7π/6'], answer: 0,
+        hint: '利用 180° = π，将 150° 乘以 π/180° 后约分。',
+        explain: '150° = 150 × (π/180) = 5π/6。记住 30° = π/6，则 150° = 5 × 30° = 5π/6。'
+      },
+      {
+        id: 'tb02', topic: 'trig_basic', tier: 1, tag: '弧度制',
+        q: '弧度 4π/3 对应的角度是多少？',
+        options: ['240°', '210°', '225°', '300°'], answer: 0,
+        hint: '把 π 直接替换为 180° 计算即可。',
+        explain: '4π/3 = (4 × 180°)/3 = 4 × 60° = 240°。'
+      },
+      {
+        id: 'tb03', topic: 'trig_basic', tier: 1, tag: '特殊角三角值',
+        q: 'sin(π/3) 的值等于？',
+        options: ['√3/2', '1/2', '√2/2', '√3'], answer: 0,
+        hint: 'π/3 = 60°，回忆 30°-60°-90° 直角三角形的对边与斜边之比。',
+        explain: 'π/3 对应 60°，在边长为 1, √3, 2 的直角三角形中，sin 60° = √3/2。'
+      },
+      {
+        id: 'tb04', topic: 'trig_basic', tier: 1, tag: '特殊角三角值',
+        q: 'cos(5π/6) 的值等于？',
+        options: ['-√3/2', '√3/2', '-1/2', '1/2'], answer: 0,
+        hint: '5π/6 = 150° 在第二象限，余弦为负；参考角为 30° (π/6)。',
+        explain: 'cos(5π/6) = cos(π - π/6) = -cos(π/6) = -√3/2。'
+      },
+      {
+        id: 'tb05', topic: 'trig_basic', tier: 1, tag: '特殊角三角值',
+        q: 'tan(3π/4) 的值等于？',
+        options: ['-1', '1', '-√3', '√3/3'], answer: 0,
+        hint: '3π/4 = 135° 位于第二象限，正切值为负，参考角为 45°。',
+        explain: 'tan(3π/4) = tan(π - π/4) = -tan(π/4) = -1。'
+      },
+      {
+        id: 'tb06', topic: 'trig_basic', tier: 1, tag: '象限符号',
+        q: '若 sin α < 0 且 cos α > 0，则角 α 的终边位于？',
+        options: ['第四象限', '第二象限', '第三象限', '第一象限'], answer: 0,
+        hint: '口诀「一全正、二正弦、三正切、四余弦」；或看单位圆上点 (cos α, sin α) 的坐标符号。',
+        explain: '单位圆上点 P(cos α, sin α) 满足 x > 0 且 y < 0，故位于第四象限。'
+      },
+      {
+        id: 'tb07', topic: 'trig_basic', tier: 1, tag: '同角基本关系',
+        q: '已知 sin α = 3/5，且 α 为第二象限角，则 cos α =？',
+        options: ['-4/5', '4/5', '-3/4', '3/4'], answer: 0,
+        hint: '利用 sin²α + cos²α = 1，同时注意第二象限 cos α 的正负号。',
+        explain: 'cos²α = 1 - (3/5)² = 16/25。因为 α 在第二象限，cos α < 0，所以 cos α = -4/5。'
+      },
+      {
+        id: 'tb08', topic: 'trig_basic', tier: 1, tag: '齐次式化简',
+        q: '已知 tan α = 2，则 (sin α + cos α) / (sin α - cos α) =？',
+        options: ['3', '1/3', '-3', '2'], answer: 0,
+        hint: '分子分母同时除以 cos α（弦化切），全部写成 tan α 的表达式。',
+        explain: '分子分母同除以 cos α 得 (tan α + 1)/(tan α - 1) = (2 + 1)/(2 - 1) = 3。'
+      },
+      {
+        id: 'tb09', topic: 'trig_basic', tier: 1, tag: '扇形面积',
+        q: '已知扇形半径 r = 4，圆心角 α = π/3，则该扇形的面积 S =？',
+        options: ['8π/3', '4π/3', '16π/3', '2π/3'], answer: 0,
+        hint: '扇形面积公式为 S = (1/2) · α · r²（其中 α 为弧度）。',
+        explain: 'S = (1/2) × (π/3) × 4² = (1/2) × (π/3) × 16 = 8π/3。'
+      },
+      {
+        id: 'tb10', topic: 'trig_basic', tier: 1, tag: '知一求二',
+        q: '若 sin α + cos α = 1/2，则 sin α · cos α =？',
+        options: ['-3/8', '3/8', '-3/4', '-1/4'], answer: 0,
+        hint: '将等式两边同时平方，利用 sin²α + cos²α = 1。',
+        explain: '(sin α + cos α)² = 1 + 2sin α cos α = 1/4 ⇒ 2sin α cos α = -3/4 ⇒ sin α cos α = -3/8。'
+      },
+      {
+        id: 'tb11', topic: 'trig_basic', tier: 1, tag: '特殊角计算',
+        q: '计算 sin(2π/3) + cos(π/3) 的结果是？',
+        options: ['(√3 + 1)/2', '(√3 - 1)/2', '√3', '1'], answer: 0,
+        hint: '分别求出 sin 120° 和 cos 60° 再相加。',
+        explain: 'sin(2π/3) = √3/2，cos(π/3) = 1/2，两者相加得 (√3 + 1)/2。'
+      },
+      {
+        id: 'tb12', topic: 'trig_basic', tier: 1, tag: '三角函数定义',
+        q: '已知角 α 终边上有一点 P(-3, 4)，则 sin α =？',
+        options: ['4/5', '-3/5', '-4/5', '3/5'], answer: 0,
+        hint: '先算 r = √(x² + y²)，再由定义 sin α = y / r 求解。',
+        explain: 'r = √((-3)² + 4²) = 5，由三角函数定义 sin α = y/r = 4/5。'
+      },
+
+      // --- Tier 2: trig_transform (12 questions) ---
+      {
+        id: 'tt01', topic: 'trig_transform', tier: 2, tag: '诱导公式',
+        q: '化简 sin(π + α) 的结果是？',
+        options: ['-sin α', 'sin α', '-cos α', 'cos α'], answer: 0,
+        hint: '「奇变偶不变，符号看象限」：π 是 π/2 的 2 倍（偶），把 α 看作锐角，π+α 在第三象限。',
+        explain: 'π 为 π/2 的偶数倍函数名不变；将 α 视为锐角时 π+α 在第三象限，正弦为负，故为 -sin α。'
+      },
+      {
+        id: 'tt02', topic: 'trig_transform', tier: 2, tag: '诱导公式',
+        q: '化简 cos(π/2 - α) 的结果是？',
+        options: ['sin α', '-sin α', 'cos α', '-cos α'], answer: 0,
+        hint: '互余两角的正弦等于余弦；π/2 是奇数倍，函数名要变。',
+        explain: 'π/2 - α 在第一象限（α 视为锐角），余弦为正，奇数倍变函数名，得 sin α。'
+      },
+      {
+        id: 'tt03', topic: 'trig_transform', tier: 2, tag: '诱导公式',
+        q: '化简 sin(π/2 + α) 的结果是？',
+        options: ['cos α', '-cos α', 'sin α', '-sin α'], answer: 0,
+        hint: '把 α 视为锐角，π/2 + α 在第二象限，先判断原函数 sin 的符号！',
+        explain: '第二象限原函数 sin 为正，π/2 为奇数倍函数名变为 cos，因此 sin(π/2 + α) = cos α。'
+      },
+      {
+        id: 'tt04', topic: 'trig_transform', tier: 2, tag: '二倍角公式',
+        q: '已知 sin(π - α) = 1/3，则 cos(2α) =？',
+        options: ['7/9', '8/9', '-7/9', '1/9'], answer: 0,
+        hint: '先由诱导公式得 sin α，再套用 cos(2α) = 1 - 2sin²α。',
+        explain: 'sin(π - α) = sin α = 1/3，故 cos(2α) = 1 - 2×(1/3)² = 1 - 2/9 = 7/9。'
+      },
+      {
+        id: 'tt05', topic: 'trig_transform', tier: 2, tag: '函数周期',
+        q: '函数 f(x) = 3 sin(2x + π/6) 的最小正周期 T 是？',
+        options: ['π', '2π', 'π/2', '3π'], answer: 0,
+        hint: '正弦型函数 y = A sin(ωx + φ) 的最小正周期为 T = 2π / |ω|。',
+        explain: '这里 ω = 2，所以最小正周期 T = 2π / 2 = π（振幅 3 和初相 π/6 不影响周期）。'
+      },
+      {
+        id: 'tt06', topic: 'trig_transform', tier: 2, tag: '图像平移',
+        q: '将 y = sin(2x) 的图像向右平移 π/6 个单位，得到的新解析式为？',
+        options: ['y = sin(2x - π/3)', 'y = sin(2x - π/6)', 'y = sin(2x + π/3)', 'y = sin(2x + π/6)'], answer: 0,
+        hint: '「左加右减」只针对自变量 x 本身，即把 x 替换为 (x - π/6)！',
+        explain: '向右平移 π/6 是将 x 换为 x - π/6：y = sin[2(x - π/6)] = sin(2x - π/3)。'
+      },
+      {
+        id: 'tt07', topic: 'trig_transform', tier: 2, tag: '二倍角逆用',
+        q: '计算 sin 15° · cos 15° 的值是？',
+        options: ['1/4', '1/2', '√3/4', '√2/4'], answer: 0,
+        hint: '逆用正弦二倍角公式：sin α cos α = (1/2) sin(2α)。',
+        explain: 'sin 15° cos 15° = (1/2) sin 30° = (1/2) × (1/2) = 1/4。'
+      },
+      {
+        id: 'tt08', topic: 'trig_transform', tier: 2, tag: '二倍角逆用',
+        q: '计算 cos²(π/8) - sin²(π/8) 的值是？',
+        options: ['√2/2', '1/2', '√3/2', '1'], answer: 0,
+        hint: '回忆余弦二倍角公式：cos²α - sin²α = cos(2α)。',
+        explain: 'cos²(π/8) - sin²(π/8) = cos(2 × π/8) = cos(π/4) = √2/2。'
+      },
+      {
+        id: 'tt09', topic: 'trig_transform', tier: 2, tag: '两角和公式',
+        q: '计算 sin 75° 的精确值是？',
+        options: ['(√6 + √2)/4', '(√6 - √2)/4', '(√3 + 1)/2', '√3/2'], answer: 0,
+        hint: '将 75° 拆成 45° + 30°，应用 sin(α+β) = sin α cos β + cos α sin β。',
+        explain: 'sin(45°+30°) = (√2/2)(√3/2) + (√2/2)(1/2) = (√6 + √2)/4。'
+      },
+      {
+        id: 'tt10', topic: 'trig_transform', tier: 2, tag: '正切和角公式',
+        q: '已知 tan α = 3，则 tan(α + π/4) =？',
+        options: ['-2', '2', '-1/2', '4'], answer: 0,
+        hint: '公式 tan(α + β) = (tan α + tan β) / (1 - tan α tan β)，且 tan(π/4) = 1。',
+        explain: 'tan(α + π/4) = (3 + 1) / (1 - 3×1) = 4 / (-2) = -2。'
+      },
+      {
+        id: 'tt11', topic: 'trig_transform', tier: 2, tag: '函数值域',
+        q: '函数 y = 2 cos(x/2) - 1 的值域是？',
+        options: ['[-3, 1]', '[-2, 2]', '[-1, 3]', '[-3, 3]'], answer: 0,
+        hint: '由于 cos(x/2) 的取值范围是 [-1, 1]，代入端点即可求出值域。',
+        explain: '因为 -1 ≤ cos(x/2) ≤ 1，所以 -2 - 1 ≤ y ≤ 2 - 1，即值域为 [-3, 1]。'
+      },
+      {
+        id: 'tt12', topic: 'trig_transform', tier: 2, tag: '对称轴',
+        q: '下列哪条直线是 y = sin(2x + π/3) 的一条对称轴？',
+        options: ['x = π/12', 'x = π/6', 'x = π/3', 'x = π/4'], answer: 0,
+        hint: '正弦函数的对称轴在取到最值 ±1 处，即令相位 2x + π/3 = π/2 + kπ。',
+        explain: '令 2x + π/3 = π/2 + kπ ⇒ x = π/12 + kπ/2。当 k = 0 时得对称轴 x = π/12。'
+      },
+
+      // --- Tier 3: vector (12 questions) ---
+      {
+        id: 'v01', topic: 'vector', tier: 3, tag: '向量线性运算',
+        q: '已知向量 a = (2, -1)，b = (-1, 3)，则 a + 2b =？',
+        options: ['(0, 5)', '(1, 2)', '(0, 2)', '(4, 5)'], answer: 0,
+        hint: '先算 2b = (-2, 6)，再将对应坐标分别相加。',
+        explain: '2b = (-2, 6)，所以 a + 2b = (2 + (-2), -1 + 6) = (0, 5)。'
+      },
+      {
+        id: 'v02', topic: 'vector', tier: 3, tag: '向量的模',
+        q: '已知向量 a = (3, -4)，则其模长 |a| =？',
+        options: ['5', '7', '√7', '25'], answer: 0,
+        hint: '平面向量 a = (x, y) 的模长公式为 |a| = √(x² + y²)。',
+        explain: '|a| = √(3² + (-4)²) = √(9 + 16) = √25 = 5。'
+      },
+      {
+        id: 'v03', topic: 'vector', tier: 3, tag: '数量积坐标运算',
+        q: '已知向量 a = (2, 3)，b = (-1, 4)，则数量积 a · b =？',
+        options: ['10', '14', '-10', '5'], answer: 0,
+        hint: '数量积坐标公式：a · b = x₁x₂ + y₁y₂。',
+        explain: 'a · b = 2×(-1) + 3×4 = -2 + 12 = 10。'
+      },
+      {
+        id: 'v04', topic: 'vector', tier: 3, tag: '向量垂直',
+        q: '若向量 a = (2, m) 与 b = (3, -6) 垂直 (a ⊥ b)，则实数 m =？',
+        options: ['1', '-1', '4', '-4'], answer: 0,
+        hint: '两非零向量垂直的充要条件是数量积为 0：x₁x₂ + y₁y₂ = 0。',
+        explain: '由 a · b = 0 得 2×3 + m×(-6) = 0 ⇒ 6 - 6m = 0 ⇒ m = 1。'
+      },
+      {
+        id: 'v05', topic: 'vector', tier: 3, tag: '向量共线/平行',
+        q: '若向量 a = (1, 2) 与 b = (m, -4) 共线（平行），则实数 m =？',
+        options: ['-2', '2', '-8', '8'], answer: 0,
+        hint: '向量平行的坐标条件是「交叉相乘相等」：x₁y₂ - x₂y₁ = 0。',
+        explain: '由 1×(-4) - 2m = 0 得 -4 = 2m ⇒ m = -2（此时 b = -2a）。'
+      },
+      {
+        id: 'v06', topic: 'vector', tier: 3, tag: '数量积定义',
+        q: '已知 |a| = 2，|b| = 3，两向量夹角为 60°，则 a · b =？',
+        options: ['3', '3√3', '6', '√3'], answer: 0,
+        hint: '数量积定义式：a · b = |a| · |b| · cos θ。',
+        explain: 'a · b = 2 × 3 × cos 60° = 6 × (1/2) = 3。'
+      },
+      {
+        id: 'v07', topic: 'vector', tier: 3, tag: '模长平方技巧',
+        q: '已知 |a| = 1，|b| = 2，且 a ⊥ b，则 |a + b| =？',
+        options: ['√5', '3', '5', '√3'], answer: 0,
+        hint: '求向量和的模常用「先平方再开方」：|a + b|² = |a|² + 2a·b + |b|²。',
+        explain: '因为 a ⊥ b 所以 a·b = 0，|a + b|² = 1² + 0 + 2² = 5，故 |a + b| = √5。'
+      },
+      {
+        id: 'v08', topic: 'vector', tier: 3, tag: '两点间向量',
+        q: '已知点 A(1, 2)，B(4, 6)，则向量 AB 的模长 |AB| =？',
+        options: ['5', '7', '√13', '√29'], answer: 0,
+        hint: '先用「终点减起点」求坐标 AB = (x_B - x_A, y_B - y_A)，再求模长。',
+        explain: 'AB = (4-1, 6-2) = (3, 4)，所以 |AB| = √(3² + 4²) = 5。'
+      },
+      {
+        id: 'v09', topic: 'vector', tier: 3, tag: '向量夹角',
+        q: '已知向量 a = (1, 1)，b = (1, 0)，则 a 与 b 的夹角是？',
+        options: ['45° (π/4)', '30° (π/6)', '60° (π/3)', '90° (π/2)'], answer: 0,
+        hint: '利用 cos θ = (a · b) / (|a| · |b|) 计算余弦值。',
+        explain: 'a·b = 1，|a| = √2，|b| = 1，故 cos θ = 1/√2 = √2/2，夹角 θ = 45°。'
+      },
+      {
+        id: 'v10', topic: 'vector', tier: 3, tag: '向量投影',
+        q: '已知 a · b = -6，|b| = 3，则向量 a 在 b 方向上的投影数量为？',
+        options: ['-2', '2', '-18', '-3/2'], answer: 0,
+        hint: '向量 a 在 b 方向上的投影数量公式为 |a| cos θ = (a · b) / |b|。',
+        explain: '投影数量 = (a · b) / |b| = -6 / 3 = -2（负号表示投影与 b 反向）。'
+      },
+      {
+        id: 'v11', topic: 'vector', tier: 3, tag: '单位向量',
+        q: '与向量 a = (3, 4) 同向的单位向量是？',
+        options: ['(3/5, 4/5)', '(4/5, 3/5)', '(1, 1)', '(-3/5, -4/5)'], answer: 0,
+        hint: '与非零向量 a 同向的单位向量等于 a / |a|。',
+        explain: '|a| = √(3²+4²) = 5，故同向单位向量为 (3/5, 4/5)。'
+      },
+      {
+        id: 'v12', topic: 'vector', tier: 3, tag: '模长与数量积',
+        q: '已知 |a| = 2，|b| = 1，|a - b| = √3，则 a · b =？',
+        options: ['1', '2', '-1', '1/2'], answer: 0,
+        hint: '把 |a - b| = √3 两边平方展开为 |a|² - 2a·b + |b|² = 3。',
+        explain: '|a|² - 2a·b + |b|² = 4 - 2a·b + 1 = 3 ⇒ 2a·b = 2 ⇒ a·b = 1。'
+      },
+
+      // --- Tier 4: comprehensive (12 questions) ---
+      {
+        id: 'c01', topic: 'comprehensive', tier: 4, tag: '辅助角公式',
+        q: '函数 f(x) = sin x + √3 cos x 的最大值是？',
+        options: ['2', '1 + √3', '√3', '4'], answer: 0,
+        hint: '辅助角公式：a sin x + b cos x = √(a² + b²) · sin(x + φ)。',
+        explain: 'f(x) = √(1² + (√3)²) sin(x + π/3) = 2 sin(x + π/3)，所以最大值为 2。'
+      },
+      {
+        id: 'c02', topic: 'comprehensive', tier: 4, tag: '辅助角公式',
+        q: '函数 f(x) = 3 sin x - 4 cos x 的最大值（振幅）是？',
+        options: ['5', '7', '1', '√7'], answer: 0,
+        hint: '振幅 A = √(a² + b²)，不受减号影响。',
+        explain: '由辅助角公式，振幅 A = √(3² + (-4)²) = √25 = 5，故最大值为 5。'
+      },
+      {
+        id: 'c03', topic: 'comprehensive', tier: 4, tag: '正弦定理',
+        q: '在 △ABC 中，a = 2，A = 30°，B = 45°，由正弦定理得 b =？',
+        options: ['2√2', '√2', '2√3', '4'], answer: 0,
+        hint: '正弦定理：a / sin A = b / sin B。',
+        explain: '2 / sin 30° = b / sin 45° ⇒ 2 / (1/2) = b / (√2/2) ⇒ 4 = 2b/√2 ⇒ b = 2√2。'
+      },
+      {
+        id: 'c04', topic: 'comprehensive', tier: 4, tag: '余弦定理',
+        q: '在 △ABC 中，a = 3，b = 5，C = 120°，由余弦定理得 c =？',
+        options: ['7', '√19', '√34', '8'], answer: 0,
+        hint: '余弦定理：c² = a² + b² - 2ab cos C，注意 cos 120° = -1/2。',
+        explain: 'c² = 3² + 5² - 2×3×5×(-1/2) = 9 + 25 + 15 = 49，故 c = 7。'
+      },
+      {
+        id: 'c05', topic: 'comprehensive', tier: 4, tag: '三角形面积',
+        q: '在 △ABC 中，a = 4，b = 6，C = 30°，则 △ABC 的面积 S =？',
+        options: ['6', '12', '6√3', '3'], answer: 0,
+        hint: '三角形面积公式：S = (1/2) ab sin C。',
+        explain: 'S = (1/2) × 4 × 6 × sin 30° = 12 × (1/2) = 6。'
+      },
+      {
+        id: 'c06', topic: 'comprehensive', tier: 4, tag: '向量×三角综合',
+        q: '已知向量 a = (cos α, sin α)，b = (cos β, sin β)，则 a · b 等于？',
+        options: ['cos(α - β)', 'cos(α + β)', 'sin(α - β)', 'sin(α + β)'], answer: 0,
+        hint: '先按坐标算出数量积 cos α cos β + sin α sin β，再回忆两角差余弦公式！',
+        explain: 'a · b = cos α cos β + sin α sin β = cos(α - β)。这正是教材推导两角差余弦公式的核心方法！'
+      },
+      {
+        id: 'c07', topic: 'comprehensive', tier: 4, tag: '向量×三角综合',
+        q: '已知向量 a = (sin x, 1/2)，b = (2cos x, -1)，若 a ⊥ b，则 sin(2x) =？',
+        options: ['1/2', '-1/2', '1', '1/4'], answer: 0,
+        hint: '由 a · b = 0 列出方程，再用 2sin x cos x = sin(2x) 化简。',
+        explain: 'a · b = 2sin x cos x + (1/2)(-1) = sin(2x) - 1/2 = 0 ⇒ sin(2x) = 1/2。'
+      },
+      {
+        id: 'c08', topic: 'comprehensive', tier: 4, tag: '余弦定理求角',
+        q: '在 △ABC 中，若 a² + b² - c² = ab，则角 C 等于？',
+        options: ['60°', '30°', '120°', '45°'], answer: 0,
+        hint: '代入余弦定理变形 cos C = (a² + b² - c²) / (2ab)。',
+        explain: 'cos C = ab / (2ab) = 1/2，又 0° < C < 180°，所以 C = 60°。'
+      },
+      {
+        id: 'c09', topic: 'comprehensive', tier: 4, tag: '单位圆向量',
+        q: '对于任意角 θ，向量 a = (cos θ, sin θ) 的模长 |a| 恒等于？',
+        options: ['1', '√2', '|sin θ + cos θ|', '2'], answer: 0,
+        hint: '计算 √(cos²θ + sin²θ)。',
+        explain: '|a| = √(cos²θ + sin²θ) = √1 = 1，这表示终边与单位圆交点对应的单位向量。'
+      },
+      {
+        id: 'c10', topic: 'comprehensive', tier: 4, tag: '综合化简求最值',
+        q: '函数 f(x) = sin x cos x + (√3/2) cos(2x) 的最大值是？',
+        options: ['1', '√3/2', '2', '3/2'], answer: 0,
+        hint: '先把 sin x cos x 化为 (1/2) sin(2x)，再用辅助角公式合并！',
+        explain: 'f(x) = (1/2) sin(2x) + (√3/2) cos(2x) = sin(2x + π/3)，所以最大值为 1。'
+      },
+      {
+        id: 'c11', topic: 'comprehensive', tier: 4, tag: '向量与解三角形',
+        q: '在 △ABC 中，AB · AC = 6，|AB| = 3，|AC| = 4，则 △ABC 的面积是？',
+        options: ['3√3', '6', '6√3', '3'], answer: 0,
+        hint: '先用数量积求 cos A，进而求 sin A，再套面积公式 S = (1/2)|AB||AC|sin A。',
+        explain: 'cos A = 6/(3×4) = 1/2 ⇒ A = 60° ⇒ sin A = √3/2 ⇒ S = (1/2)×3×4×(√3/2) = 3√3。'
+      },
+      {
+        id: 'c12', topic: 'comprehensive', tier: 4, tag: '向量几何性质',
+        q: '已知向量 a = (1, √3)，b = (-√3, 1)，则 a 与 b 的关系是？',
+        options: ['互相垂直且模长相等', '互相平行且同向', '夹角为 60°', '互相平行且反向'], answer: 0,
+        hint: '计算它们的数量积 a · b，再分别计算模长 |a| 和 |b|。',
+        explain: 'a · b = 1×(-√3) + √3×1 = 0（垂直）；且 |a| = |b| = √(1+3) = 2（b 是 a 逆时针旋转 90° 所得）。'
+      }
+    ];
+
+    /* =========================================================================
+       3. FORMULA CHEAT SHEET (Study Companion)
+       ========================================================================= */
+    const FORMULA_SECTIONS = [
+      {
+        title: '一、弧度制与基本关系',
+        items: [
+          ['弧度与角度', '180° = π rad；1° = π/180 rad；扇形弧长 l = |α|r，面积 S = (1/2)αr²'],
+          ['象限符号口诀', '一全正、二正弦、三正切、四余弦'],
+          ['同角基本关系', 'sin²α + cos²α = 1；tan α = sin α / cos α']
+        ]
+      },
+      {
+        title: '二、诱导公式与恒等变换',
+        items: [
+          ['诱导公式口诀', '「奇变偶不变，符号看象限」（看 k·π/2 中 k 的奇偶，视 α 为锐角判原函数符号）'],
+          ['两角和差', 'sin(α±β) = sin α cos β ± cos α sin β；cos(α±β) = cos α cos β ∓ sin α sin β'],
+          ['二倍角公式', 'sin 2α = 2sin α cos α；cos 2α = cos²α - sin²α = 2cos²α - 1 = 1 - 2sin²α'],
+          ['辅助角公式', 'a sin x + b cos x = √(a² + b²) · sin(x + φ)，其中 tan φ = b/a'],
+          ['图像与周期', 'y = A sin(ωx + φ) 的周期 T = 2π/|ω|；平移遵循「左加右减（仅对 x）」']
+        ]
+      },
+      {
+        title: '三、平面向量核心公式',
+        items: [
+          ['坐标与模长', 'a = (x₁, y₁), b = (x₂, y₂)；|a| = √(x₁² + y₁²)；单位向量 e = a/|a|'],
+          ['数量积 (点乘)', 'a · b = |a||b|cos θ = x₁x₂ + y₁y₂；a 在 b 上投影 = (a·b)/|b|'],
+          ['垂直与共线', '垂直 a ⊥ b ⇔ x₁x₂ + y₁y₂ = 0；平行 a ∥ b ⇔ x₁y₂ - x₂y₁ = 0'],
+          ['夹角与模平方', 'cos θ = (a·b)/(|a||b|)；|a ± b|² = |a|² ± 2a·b + |b|²']
+        ]
+      },
+      {
+        title: '四、正弦定理与余弦定理',
+        items: [
+          ['正弦定理', 'a / sin A = b / sin B = c / sin C = 2R'],
+          ['余弦定理', 'c² = a² + b² - 2ab cos C；cos C = (a² + b² - c²) / (2ab)'],
+          ['三角形面积', 'S = (1/2) ab sin C = (1/2) bc sin A = (1/2) ac sin B']
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. CARDS, RELICS, ENEMIES, CHAPTERS & EVENTS
+       ========================================================================= */
+    function getCardStats(def, u = 0) {
+      const add = (baseObj, upObj) => {
+        const out = { ...baseObj };
+        if (upObj && u > 0) {
+          for (const [k, v] of Object.entries(upObj)) {
+            out[k] = (out[k] || 0) + v * u;
+          }
+        }
+        return out;
+      };
+      return {
+        base: add(def.base, def.upBase),
+        perfect: add(def.perfect, def.upPerf)
+      };
+    }
+
+    const CARD_DEFS = {
+      sine_slash: {
+        id: 'sine_slash', name: '正弦斩', cost: 1, type: 'attack', family: 'trig', rarity: 'common',
+        vfx: 'sine_wave',
+        base: { dmg: 6 }, perfect: { dmg: 12 }, upBase: { dmg: 2 }, upPerf: { dmg: 4 },
+        desc(u) { const s = getCardStats(this, u); return `造成 ${s.base.dmg} 伤 / 共鸣：${s.perfect.dmg} 伤`; }
+      },
+      cosine_guard: {
+        id: 'cosine_guard', name: '余弦壁垒', cost: 1, type: 'defense', family: 'trig', rarity: 'common',
+        vfx: 'cosine_shield',
+        base: { block: 6 }, perfect: { block: 11 }, upBase: { block: 2 }, upPerf: { block: 3 },
+        desc(u) { const s = getCardStats(this, u); return `获得 ${s.base.block} 护盾 / 共鸣：${s.perfect.block} 护盾`; }
+      },
+      unit_pulse: {
+        id: 'unit_pulse', name: '单位圆脉冲', cost: 1, type: 'attack', family: 'trig', rarity: 'common',
+        vfx: 'unit_circle',
+        base: { dmg: 4, block: 4 }, perfect: { dmg: 8, block: 8 }, upBase: { dmg: 2, block: 2 }, upPerf: { dmg: 4, block: 4 },
+        desc(u) { const s = getCardStats(this, u); return `造成 ${s.base.dmg} 伤获 ${s.base.block} 盾 / 共鸣：${s.perfect.dmg} 伤获 ${s.perfect.block} 盾`; }
+      },
+      vector_thrust: {
+        id: 'vector_thrust', name: '向量突刺', cost: 1, type: 'attack', family: 'vector', rarity: 'common',
+        vfx: 'vector_beam',
+        base: { dmg: 6 }, perfect: { dmg: 12, vuln: 2 }, upBase: { dmg: 2 }, upPerf: { dmg: 4 },
+        desc(u) { const s = getCardStats(this, u); return `造成 ${s.base.dmg} 伤 / 共鸣：${s.perfect.dmg} 伤并施加 ${s.perfect.vuln} 层易伤`; }
+      },
+      ortho_barrier: {
+        id: 'ortho_barrier', name: '正交壁障', cost: 1, type: 'defense', family: 'vector', rarity: 'common',
+        vfx: 'ortho_shield',
+        base: { block: 5, dmg: 2 }, perfect: { block: 10, dmg: 6 }, upBase: { block: 2, dmg: 1 }, upPerf: { block: 3, dmg: 2 },
+        desc(u) { const s = getCardStats(this, u); return `获 ${s.base.block} 盾反击 ${s.base.dmg} 伤 / 共鸣：${s.perfect.block} 盾并反击 ${s.perfect.dmg} 伤`; }
+      },
+      dot_resonance: {
+        id: 'dot_resonance', name: '点乘共振', cost: 2, type: 'attack', family: 'vector', rarity: 'uncommon',
+        vfx: 'dot_proj',
+        base: { dmg: 10, shieldBreaker: true }, perfect: { dmg: 20, shieldBreaker: true }, upBase: { dmg: 3 }, upPerf: { dmg: 5 },
+        desc(u) { const s = getCardStats(this, u); return `造成 ${s.base.dmg} 伤 / 共鸣：${s.perfect.dmg} 伤（对护盾双倍破甲）`; }
+      },
+      induction_flip: {
+        id: 'induction_flip', name: '诱导反演', cost: 1, type: 'skill', family: 'trig', rarity: 'uncommon',
+        vfx: 'phase_shift',
+        base: { block: 4, draw: 1 }, perfect: { block: 6, draw: 2, gainAp: 1 }, upBase: { block: 2 }, upPerf: { block: 3 },
+        desc(u) { const s = getCardStats(this, u); return `获 ${s.base.block} 盾抽1牌 / 共鸣：获 ${s.perfect.block} 盾抽2牌并回1能量`; }
+      },
+      double_angle: {
+        id: 'double_angle', name: '二倍角增幅', cost: 1, type: 'skill', family: 'trig', rarity: 'uncommon',
+        vfx: 'amp_buff',
+        base: { flatBuff: 4 }, perfect: { doubleNext: true }, upBase: { flatBuff: 2 }, upPerf: {},
+        desc(u) { const s = getCardStats(this, u); return `下张攻击+${s.base.flatBuff}伤 / 共鸣：下张攻击伤害翻倍！`; }
+      },
+      parallelogram_strike: {
+        id: 'parallelogram_strike', name: '平行四边形合成', cost: 2, type: 'attack', family: 'vector', rarity: 'uncommon',
+        vfx: 'para_sum',
+        base: { dmg: 5, hits: 2 }, perfect: { dmg: 10, hits: 2 }, upBase: { dmg: 2 }, upPerf: { dmg: 3 },
+        desc(u) { const s = getCardStats(this, u); return `造成 2×${s.base.dmg} 伤 / 共鸣：2×${s.perfect.dmg} 伤`; }
+      },
+      aux_burst: {
+        id: 'aux_burst', name: '辅助角爆发', cost: 2, type: 'attack', family: 'comp', rarity: 'rare',
+        vfx: 'aux_wave',
+        base: { dmg: 11 }, perfect: { dmg: 20, comboScale: 3 }, upBase: { dmg: 3 }, upPerf: { dmg: 5 },
+        desc(u) { const s = getCardStats(this, u); return `造成 ${s.base.dmg} 伤 / 共鸣：${s.perfect.dmg} + 连击×3 巨额伤害`; }
+      },
+      sine_law_snipe: {
+        id: 'sine_law_snipe', name: '正弦定理狙击', cost: 2, type: 'attack', family: 'comp', rarity: 'rare',
+        vfx: 'sine_wave',
+        base: { dmg: 10, pierce: true }, perfect: { dmg: 19, pierce: true }, upBase: { dmg: 3 }, upPerf: { dmg: 5 },
+        desc(u) { const s = getCardStats(this, u); return `无视护盾造成 ${s.base.dmg} 伤 / 共鸣：${s.perfect.dmg} 穿甲伤害`; }
+      },
+      cosine_law_hammer: {
+        id: 'cosine_law_hammer', name: '余弦定理重锤', cost: 2, type: 'attack', family: 'comp', rarity: 'uncommon',
+        vfx: 'cosine_shield',
+        base: { dmg: 9, block: 5 }, perfect: { dmg: 17, block: 10 }, upBase: { dmg: 3, block: 2 }, upPerf: { dmg: 4, block: 3 },
+        desc(u) { const s = getCardStats(this, u); return `造成 ${s.base.dmg} 伤获 ${s.base.block} 盾 / 共鸣：${s.perfect.dmg} 伤获 ${s.perfect.block} 盾`; }
+      },
+      projection_heal: {
+        id: 'projection_heal', name: '投影汲取', cost: 1, type: 'skill', family: 'vector', rarity: 'uncommon',
+        vfx: 'dot_proj',
+        base: { heal: 4 }, perfect: { heal: 8, draw: 1 }, upBase: { heal: 2 }, upPerf: { heal: 3 },
+        desc(u) { const s = getCardStats(this, u); return `回复 ${s.base.heal} 生命 / 共鸣：回复 ${s.perfect.heal} 生命并抽1牌`; }
+      },
+      period_tune: {
+        id: 'period_tune', name: '周期校准', cost: 0, type: 'skill', family: 'trig', rarity: 'uncommon',
+        vfx: 'phase_shift',
+        base: { draw: 1 }, perfect: { draw: 2, gainAp: 1 }, upBase: {}, upPerf: { gainAp: 1 },
+        desc(u) { const s = getCardStats(this, u); return `抽1牌 / 共鸣：抽2牌并回复 ${s.perfect.gainAp} 点能量`; }
+      },
+      norm_armor: {
+        id: 'norm_armor', name: '模长护甲', cost: 2, type: 'defense', family: 'vector', rarity: 'rare',
+        vfx: 'ortho_shield',
+        base: { block: 12 }, perfect: { block: 20, nextAp: 1 }, upBase: { block: 4 }, upPerf: { block: 5 },
+        desc(u) { const s = getCardStats(this, u); return `获 ${s.base.block} 护盾 / 共鸣：获 ${s.perfect.block} 盾且下回合+1能量`; }
+      },
+      unit_flurry: {
+        id: 'unit_flurry', name: '单位向量连斩', cost: 1, type: 'attack', family: 'vector', rarity: 'rare',
+        vfx: 'vector_beam',
+        base: { dmg: 2, hits: 3 }, perfect: { dmg: 5, hits: 3 }, upBase: { dmg: 1 }, upPerf: { dmg: 2 },
+        desc(u) { const s = getCardStats(this, u); return `造成 3×${s.base.dmg} 伤 / 共鸣：3×${s.perfect.dmg} 伤`; }
+      }
+    };
+
+    const RELIC_DEFS = {
+      unit_compass: {
+        id: 'unit_compass', name: '单位圆罗盘', icon: '◎',
+        desc: '每次连续答对满 3 题（共鸣连击 = 3, 6, 9...），立刻回复 1 点能量。'
+      },
+      induction_scroll: {
+        id: 'induction_scroll', name: '诱导口诀卷轴', icon: '∿',
+        desc: '三角函数系卡牌共鸣成功时，额外 +3 伤害或 +3 护盾。'
+      },
+      pythagorean_core: {
+        id: 'pythagorean_core', name: '勾股核心 (sin²+cos²=1)', icon: '△',
+        desc: '每回合若同时打出过攻击卡与防御卡，自动额外获得 6 点护盾。'
+      },
+      dot_prism: {
+        id: 'dot_prism', name: '点乘棱镜', icon: '↗',
+        desc: '平面向量系卡牌共鸣成功时，额外对敌人施加 1 层「易伤」(受伤+25%)。'
+      },
+      aux_amp: {
+        id: 'aux_amp', name: '辅助角振幅器', icon: '⚡',
+        desc: '所有共鸣暴击造成的伤害额外提升 20%。'
+      },
+      ortho_charm: {
+        id: 'ortho_charm', name: '正交护符', icon: '⊥',
+        desc: '每场战斗开始时，自动获得 8 点初始护盾。'
+      },
+      zero_chalice: {
+        id: 'zero_chalice', name: '零向量圣杯', icon: '❖',
+        desc: '每场战斗胜利后，额外回复 10 点生命值。'
+      },
+      euler_eye: {
+        id: 'euler_eye', name: '欧拉之眼', icon: '✦',
+        desc: '答题失误时，卡牌依然能发挥 75% 的共鸣强化威力（而非仅基础威力）。'
+      }
+    };
+
+    const CHAPTERS = [
+      { id: 1, name: '弧度之林', topic: 'trig_basic', subtitle: '弧度制 · 特殊角 · 象限与基本关系' },
+      { id: 2, name: '诱导迷宫', topic: 'trig_transform', subtitle: '诱导公式 · 图像平移 · 二倍角与和差' },
+      { id: 3, name: '向量裂谷', topic: 'vector', subtitle: '向量坐标 · 模长 · 数量积 · 共线与垂直' },
+      { id: 4, name: '终焉顶点', topic: 'comprehensive', subtitle: '辅助角 · 正余弦定理 · 三角与向量综合' }
+    ];
+
+    const ENEMIES = {
+      quadrant_slime: {
+        id: 'quadrant_slime', name: '象限史莱姆', shape: 'wave_blob', maxHp: 36, tier: 1,
+        subtitle: '在四个象限间跳动的正弦胶体',
+        pattern: [
+          { type: 'attack', dmg: 8, label: '象限冲撞' },
+          { type: 'defend_attack', dmg: 6, block: 5, label: '弧度包裹' },
+          { type: 'attack', dmg: 10, label: '正切突袭' }
+        ]
+      },
+      radian_bat: {
+        id: 'radian_bat', name: '弧度翼蝠', shape: 'triangle_wing', maxHp: 40, tier: 1,
+        subtitle: '沿单位圆切线俯冲的敏捷猎手',
+        pattern: [
+          { type: 'attack', dmg: 9, label: '切线俯冲' },
+          { type: 'attack', dmg: 5, hits: 2, label: '双倍扇形斩' },
+          { type: 'buff_block', block: 8, str: 2, label: '角速度提升' }
+        ]
+      },
+      period_phantom: {
+        id: 'period_phantom', name: '周期幻影', shape: 'sine_ring', maxHp: 52, tier: 2,
+        subtitle: '按最小正周期 T = 2π/ω 规律闪烁',
+        pattern: [
+          { type: 'defend_attack', dmg: 9, block: 7, label: '相位屏障' },
+          { type: 'attack', dmg: 13, label: '振幅冲击' },
+          { type: 'buff_block', block: 10, str: 2, label: '频率压缩' }
+        ]
+      },
+      phase_mirror: {
+        id: 'phase_mirror', name: '相位镜像体 (精英)', shape: 'diamond_core', maxHp: 68, tier: 2, isElite: true,
+        subtitle: '精通诱导反演的对称轴守卫',
+        pattern: [
+          { type: 'buff_block', block: 12, str: 2, label: '奇变偶不变' },
+          { type: 'attack', dmg: 14, label: '对称轴激光' },
+          { type: 'attack', dmg: 7, hits: 2, label: '二倍角连击' }
+        ]
+      },
+      collinear_golem: {
+        id: 'collinear_golem', name: '共线巨像', shape: 'hex_pillar', maxHp: 64, tier: 3,
+        subtitle: '由两条平行向量构筑的石傀儡',
+        pattern: [
+          { type: 'attack', dmg: 14, label: '平行重压' },
+          { type: 'defend_attack', dmg: 10, block: 10, label: '模长加固' },
+          { type: 'attack', dmg: 17, label: '线性碾压' }
+        ]
+      },
+      ortho_sentinel: {
+        id: 'ortho_sentinel', name: '正交哨兵 (精英)', shape: 'ortho_cross', maxHp: 78, tier: 3, isElite: true,
+        subtitle: '垂直交错的激光矩阵守卫',
+        pattern: [
+          { type: 'defend_attack', dmg: 12, block: 12, label: '正交防线' },
+          { type: 'attack', dmg: 8, hits: 2, label: '双轴交叉斩' },
+          { type: 'buff_block', block: 10, str: 3, label: '点乘过载' }
+        ]
+      },
+      euler_titan: {
+        id: 'euler_titan', name: '正余弦泰坦 · 欧拉守卫', shape: 'euler_boss', maxHp: 115, tier: 4, isBoss: true,
+        subtitle: '统御三角波动与平面向量的终焉守护者',
+        pattern: [
+          { type: 'defend_attack', dmg: 13, block: 12, label: '单位圆统御' },
+          { type: 'attack', dmg: 9, hits: 2, label: '正余弦交响' },
+          { type: 'buff_block', block: 14, str: 3, label: '辅助角共鸣' },
+          { type: 'attack', dmg: 22, label: '欧拉终焉射线' }
+        ]
+      }
+    };
+
+    const EVENTS = [
+      {
+        id: 'unit_altar',
+        title: '神秘的单位圆祭坛',
+        story: '你在迷雾中发现一座刻满弧度刻度的青铜罗盘。中央悬浮着一道几何谜题，似乎只要解开就能唤出古老定理的力量。',
+        choices: [
+          {
+            label: '接受数学试炼（答对获得 1 件随机「定理遗物」，答错失去 8 点生命）',
+            action: 'quiz_relic'
+          },
+          {
+            label: '在祭坛边冥想（回复 18 点生命，稳妥前行）',
+            action: 'heal_18'
+          }
+        ]
+      },
+      {
+        id: 'vector_spring',
+        title: '向量共振之泉',
+        story: '两股清澈的能量流沿正交方向汇入池中，激起淡淡的金色波纹。你可以将一张卡牌浸入泉水，或者收集散落的几何晶石。',
+        choices: [
+          {
+            label: '淬炼牌库：随机升级牌库中 2 张未升级的卡牌（强化基础与共鸣数值）',
+            action: 'upgrade_2'
+          },
+          {
+            label: '采集晶石：获得 50 金币并回复 10 点生命',
+            action: 'gold_heal'
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       5. GAME STATE & MAP STRUCTURE
+       ========================================================================= */
+    const MAP_STAGES = [
+      { stage: 0, chapter: 1, nodes: [{ id: 'n0', type: 'battle', enemy: 'quadrant_slime', label: '象限史莱姆' }] },
+      { stage: 1, chapter: 1, nodes: [
+        { id: 'n1a', type: 'battle', enemy: 'radian_bat', label: '弧度翼蝠' },
+        { id: 'n1b', type: 'event', eventIdx: 0, label: '单位圆祭坛' }
+      ]},
+      { stage: 2, chapter: 2, nodes: [
+        { id: 'n2a', type: 'battle', enemy: 'period_phantom', label: '周期幻影' },
+        { id: 'n2b', type: 'elite', enemy: 'phase_mirror', label: '精英 · 相位镜像体' }
+      ]},
+      { stage: 3, chapter: 2, nodes: [{ id: 'n3', type: 'camp', label: '数学工坊 (整备)' }] },
+      { stage: 4, chapter: 3, nodes: [
+        { id: 'n4a', type: 'battle', enemy: 'collinear_golem', label: '共线巨像' },
+        { id: 'n4b', type: 'event', eventIdx: 1, label: '向量共振泉' }
+      ]},
+      { stage: 5, chapter: 3, nodes: [
+        { id: 'n5a', type: 'elite', enemy: 'ortho_sentinel', label: '精英 · 正交哨兵' },
+        { id: 'n5b', type: 'camp', label: '前沿工坊 (整备)' }
+      ]},
+      { stage: 6, chapter: 4, nodes: [{ id: 'n6', type: 'boss', enemy: 'euler_titan', label: 'BOSS · 欧拉守卫' }] }
+    ];
+
+    let uidCounter = 1;
+    function makeCardInstance(defId, upgraded = 0) {
+      return { uid: uidCounter++, defId, upgraded };
+    }
+
+    const State = {
+      screen: 'title', // title | map | battle | reward | camp | event | victory | gameover
+      difficulty: 'standard', // standard | gaokao
+      hp: 75,
+      maxHp: 75,
+      gold: 40,
+      stageIndex: 0,
+      completedNodes: [],
+      relics: ['unit_compass'],
+      deck: [],
+      usedQuestionIds: new Set(),
+      mistakes: [], // { qId, wrongChoice, reviewed }
+      stats: {
+        totalAnswered: 0,
+        totalCorrect: 0,
+        maxCombo: 0,
+        byTopic: {
+          trig_basic: { correct: 0, total: 0 },
+          trig_transform: { correct: 0, total: 0 },
+          vector: { correct: 0, total: 0 },
+          comprehensive: { correct: 0, total: 0 }
+        }
+      },
+      battle: null,
+      reward: null,
+      currentEvent: null
+    };
+
+    function resetRun(difficulty = 'standard') {
+      State.difficulty = difficulty;
+      State.maxHp = difficulty === 'gaokao' ? 68 : 78;
+      State.hp = State.maxHp;
+      State.gold = 40;
+      State.stageIndex = 0;
+      State.completedNodes = [];
+      State.relics = ['unit_compass'];
+      State.usedQuestionIds = new Set();
+      State.mistakes = [];
+      State.stats = {
+        totalAnswered: 0,
+        totalCorrect: 0,
+        maxCombo: 0,
+        byTopic: {
+          trig_basic: { correct: 0, total: 0 },
+          trig_transform: { correct: 0, total: 0 },
+          vector: { correct: 0, total: 0 },
+          comprehensive: { correct: 0, total: 0 }
+        }
+      };
+      // Starting deck: balanced Trig + Vector core (10 cards)
+      State.deck = [
+        makeCardInstance('sine_slash'),
+        makeCardInstance('sine_slash'),
+        makeCardInstance('cosine_guard'),
+        makeCardInstance('cosine_guard'),
+        makeCardInstance('unit_pulse'),
+        makeCardInstance('vector_thrust'),
+        makeCardInstance('vector_thrust'),
+        makeCardInstance('ortho_barrier'),
+        makeCardInstance('induction_flip'),
+        makeCardInstance('double_angle')
+      ];
+      State.battle = null;
+      State.reward = null;
+      State.screen = 'map';
+      render();
+    }
+
+    function hasRelic(id) {
+      return State.relics.includes(id);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* =========================================================================
+       6. SMART QUESTION PICKER (Matches Card Family & Chapter Progression)
+       ========================================================================= */
+    function pickQuestionForCard(cardDef, chapterId) {
+      let preferredTopics = [];
+      if (cardDef) {
+        if (cardDef.family === 'vector') {
+          preferredTopics = chapterId >= 4 ? ['vector', 'comprehensive'] : ['vector'];
+        } else if (cardDef.family === 'comp') {
+          preferredTopics = ['comprehensive', 'trig_transform', 'vector'];
+        } else {
+          // trig family progresses with chapter!
+          if (chapterId === 1) preferredTopics = State.difficulty === 'gaokao' ? ['trig_basic', 'trig_transform'] : ['trig_basic'];
+          else if (chapterId === 2) preferredTopics = ['trig_transform', 'trig_basic'];
+          else if (chapterId === 3) preferredTopics = ['trig_transform', 'comprehensive'];
+          else preferredTopics = ['comprehensive', 'trig_transform'];
+        }
+      } else {
+        // Generic quiz (e.g. event)
+        const ch = CHAPTERS[Math.min(chapterId - 1, CHAPTERS.length - 1)];
+        preferredTopics = [ch.topic, 'trig_basic', 'vector'];
+      }
+
+      // Filter candidates preferring unused questions first
+      let pool = QUESTION_BANK.filter(q => preferredTopics.includes(q.topic) && !State.usedQuestionIds.has(q.id));
+      if (pool.length === 0) {
+        pool = QUESTION_BANK.filter(q => preferredTopics.includes(q.topic));
+      }
+      if (pool.length === 0) {
+        pool = QUESTION_BANK.slice();
+      }
+      // In Gaokao mode, slightly bias towards higher tier
+      if (State.difficulty === 'gaokao') {
+        const harder = pool.filter(q => q.tier >= 2);
+        if (harder.length > 0) pool = harder;
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      State.usedQuestionIds.add(chosen.id);
+
+      // Shuffle options while preserving correct answer tracking
+      const indexed = chosen.options.map((text, idx) => ({ text, isCorrect: idx === chosen.answer }));
+      const shuffledOptions = shuffle(indexed);
+      return {
+        ...chosen,
+        shuffledOptions,
+        correctText: chosen.options[chosen.answer]
+      };
+    }
+
+    /* =========================================================================
+       7. BATTLE CANVAS RENDERER (Live Unit Circle, Sine Waves, Vectors & VFX)
+       ========================================================================= */
+    const BattleCanvas = (() => {
+      let canvas = null;
+      let rafId = null;
+      let animTime = 0;
+      let effects = []; // { type, start, duration, text, colorVar }
+      let floatTexts = []; // { x, y, text, color, start, duration }
+      let enemyShake = 0;
+      let playerShake = 0;
+
+      function cssVar(name, fallback = '#3b82f6') {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return val || fallback;
+      }
+
+      function attach(el) {
+        canvas = el;
+        if (rafId) cancelAnimationFrame(rafId);
+        const loop = () => {
+          animTime += 0.016;
+          if (enemyShake > 0) enemyShake = Math.max(0, enemyShake - 0.08);
+          if (playerShake > 0) playerShake = Math.max(0, playerShake - 0.08);
+          draw();
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function detach() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        canvas = null;
+      }
+
+      function triggerVfx(type, label = '') {
+        effects.push({ type, label, start: animTime, duration: 0.95 });
+      }
+
+      function spawnText(side, text, colorVar = '--primary') {
+        floatTexts.push({
+          side,
+          text,
+          colorVar,
+          start: animTime,
+          duration: 1.15,
+          offsetX: (Math.random() - 0.5) * 24
+        });
+      }
+
+      function shake(side) {
+        if (side === 'enemy') enemyShake = 1;
+        else playerShake = 1;
+      }
+
+      function draw() {
+        if (!canvas || !State.battle) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 10) return;
+        const w = Math.floor(rect.width);
+        const h = Math.floor(rect.height);
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        const bg = cssVar('--content', '#18181b');
+        const fg = cssVar('--foreground', '#f4f4f5');
+        const muted = cssVar('--muted-foreground', '#a1a1aa');
+        const border = cssVar('--border', '#27272a');
+        const primary = cssVar('--primary', '#3b82f6');
+        const c1 = cssVar('--chart-1', '#38bdf8');
+        const c2 = cssVar('--chart-2', '#34d399');
+        const c3 = cssVar('--chart-3', '#f59e0b');
+        const c4 = cssVar('--chart-4', '#f43f5e');
+        const success = cssVar('--success', '#22c55e');
+        const warning = cssVar('--warning', '#f59e0b');
+        const error = cssVar('--error', '#ef4444');
+
+        // Background
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle coordinate axis through center
+        const midY = h * 0.52;
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(16, midY);
+        ctx.lineTo(w - 16, midY);
+        ctx.stroke();
+
+        // Ambient flowing sine curve (amplitude responds to combo!)
+        const combo = State.battle.combo || 0;
+        const amp = 10 + Math.min(combo, 5) * 3.5;
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        ctx.strokeStyle = c1;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let x = 20; x <= w - 20; x += 4) {
+          const y = midY + Math.sin(x * 0.025 - animTime * (1.8 + combo * 0.35)) * amp;
+          if (x === 20) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Positions
+        const px = Math.max(76, w * 0.19) + (playerShake > 0 ? Math.sin(animTime * 60) * 6 * playerShake : 0);
+        const py = midY;
+        const ex = Math.min(w - 76, w * 0.81) + (enemyShake > 0 ? Math.sin(animTime * 60) * 7 * enemyShake : 0);
+        const ey = midY;
+
+        // --- PLAYER: Animated Unit Circle ---
+        const pr = Math.min(36, w * 0.085);
+        const theta = animTime * (1.1 + combo * 0.25);
+
+        // Player Shield Arc
+        if (State.battle.playerBlock > 0) {
+          ctx.save();
+          ctx.strokeStyle = c1;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(px, py, pr + 9, -Math.PI * 0.72, Math.PI * 0.72);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Unit Circle Ring
+        ctx.strokeStyle = primary;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Inner crosshairs
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px - pr, py); ctx.lineTo(px + pr, py);
+        ctx.moveTo(px, py - pr); ctx.lineTo(px, py + pr);
+        ctx.stroke();
+
+        // Rotating radius vector (cos θ, sin θ)
+        const vx = px + Math.cos(theta) * pr;
+        const vy = py - Math.sin(theta) * pr;
+        // Cosine projection (x)
+        ctx.strokeStyle = c2;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(px, py); ctx.lineTo(vx, py);
+        ctx.stroke();
+        // Sine projection (y)
+        ctx.strokeStyle = c3;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(vx, py); ctx.lineTo(vx, vy);
+        ctx.stroke();
+        // Radius vector
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(px, py); ctx.lineTo(vx, vy);
+        ctx.stroke();
+        ctx.fillStyle = primary;
+        ctx.beginPath();
+        ctx.arc(vx, vy, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Player Label
+        ctx.fillStyle = muted;
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('单位圆行者', px, py + pr + 22);
+
+        // --- ENEMY: Geometric Entity ---
+        const enemy = State.battle.enemy;
+        const er = Math.min(36, w * 0.085);
+        const bob = Math.sin(animTime * 2.6) * 4;
+        const eCy = ey + bob;
+
+        if (enemy.block > 0) {
+          ctx.save();
+          ctx.strokeStyle = warning;
+          ctx.lineWidth = 3;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.arc(ex, eCy, er + 10, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        drawEnemyShape(ctx, enemy.shape, ex, eCy, er, animTime, c4, warning, primary, fg);
+
+        // Enemy label
+        ctx.fillStyle = fg;
+        ctx.font = '600 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(enemy.name, ex, ey + er + 22);
+
+        // --- ACTIVE VFX ---
+        effects = effects.filter(ef => animTime - ef.start < ef.duration);
+        for (const ef of effects) {
+          const t = (animTime - ef.start) / ef.duration; // 0..1
+          const alpha = t < 0.7 ? 1 : (1 - t) / 0.3;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, alpha);
+
+          if (ef.type === 'sine_wave' || ef.type === 'aux_wave') {
+            const beamEnd = px + (ex - px) * Math.min(1, t * 1.6);
+            ctx.strokeStyle = ef.type === 'aux_wave' ? warning : c1;
+            ctx.lineWidth = ef.type === 'aux_wave' ? 3.5 : 2.6;
+            ctx.beginPath();
+            const waveAmp = ef.type === 'aux_wave' ? 28 : 18;
+            for (let x = px; x <= beamEnd; x += 3) {
+              const p = (x - px) / Math.max(1, ex - px);
+              const y = midY + Math.sin(p * Math.PI * 5 - animTime * 14) * waveAmp * Math.sin(p * Math.PI);
+              if (x === px) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            if (ef.label) {
+              ctx.fillStyle = fg;
+              ctx.font = '600 12px Georgia, serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(ef.label, (px + ex) / 2, midY - waveAmp - 10);
+            }
+          } else if (ef.type === 'vector_beam' || ef.type === 'para_sum' || ef.type === 'dot_proj') {
+            const p = Math.min(1, t * 1.8);
+            const tx = px + (ex - px) * p;
+            if (ef.type === 'para_sum') {
+              // Draw two component vectors forming parallelogram
+              const midX = (px + ex) * 0.5;
+              drawArrow(ctx, px, midY, midX, midY - 30, c2, 2);
+              drawArrow(ctx, px, midY, midX, midY + 30, c3, 2);
+              ctx.setLineDash([4, 4]);
+              ctx.strokeStyle = muted;
+              ctx.beginPath();
+              ctx.moveTo(midX, midY - 30); ctx.lineTo(ex, midY);
+              ctx.moveTo(midX, midY + 30); ctx.lineTo(ex, midY);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+            drawArrow(ctx, px, midY, tx, midY, ef.type === 'dot_proj' ? warning : c3, 3.2);
+            if (ef.type === 'dot_proj') {
+              // Draw angled vector + perpendicular projection line
+              const ax = px + (ex - px) * 0.55;
+              const ay = midY - 36;
+              drawArrow(ctx, px, midY, ax, ay, c1, 2);
+              ctx.setLineDash([3, 3]);
+              ctx.strokeStyle = fg;
+              ctx.beginPath();
+              ctx.moveTo(ax, ay); ctx.lineTo(ax, midY);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+            if (ef.label) {
+              ctx.fillStyle = fg;
+              ctx.font = '600 12px Georgia, serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(ef.label, (px + ex) / 2, midY - 40);
+            }
+          } else if (ef.type === 'cosine_shield' || ef.type === 'ortho_shield' || ef.type === 'unit_circle') {
+            ctx.strokeStyle = c2;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(px, py, pr + 6 + t * 16, 0, Math.PI * 2);
+            ctx.stroke();
+            if (ef.type === 'unit_circle') {
+              drawArrow(ctx, px, midY, px + (ex - px) * Math.min(1, t * 1.8), midY, c1, 2.5);
+            }
+          } else if (ef.type === 'enemy_attack') {
+            const p = Math.min(1, t * 1.8);
+            const tx = ex - (ex - px) * p;
+            drawArrow(ctx, ex, midY, tx, midY, error, 3.2);
+          } else {
+            // phase_shift / amp_buff
+            ctx.strokeStyle = warning;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(px, py, pr + 12 * Math.sin(t * Math.PI), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // --- FLOATING DAMAGE / STATUS TEXTS ---
+        floatTexts = floatTexts.filter(ft => animTime - ft.start < ft.duration);
+        for (const ft of floatTexts) {
+          const t = (animTime - ft.start) / ft.duration;
+          const x = (ft.side === 'enemy' ? ex : px) + ft.offsetX;
+          const y = midY - 34 - t * 34;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - t * t);
+          ctx.fillStyle = cssVar(ft.colorVar, fg);
+          ctx.font = '700 14px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(ft.text, x, y);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5) {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const headLen = 10;
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawEnemyShape(ctx, shape, x, y, r, t, c4, warning, primary, fg) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (shape === 'wave_blob') {
+          ctx.fillStyle = c4;
+          ctx.globalAlpha = 0.22;
+          ctx.beginPath();
+          for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.15) {
+            const rr = r * (0.85 + 0.14 * Math.sin(a * 4 + t * 3));
+            const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+            if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = c4;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          // Eyes
+          ctx.fillStyle = fg;
+          ctx.beginPath(); ctx.arc(-9, -4, 3, 0, Math.PI * 2); ctx.arc(9, -4, 3, 0, Math.PI * 2); ctx.fill();
+        } else if (shape === 'triangle_wing') {
+          ctx.rotate(Math.sin(t * 2) * 0.12);
+          ctx.strokeStyle = warning;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(0, -r); ctx.lineTo(r * 0.95, r * 0.75); ctx.lineTo(-r * 0.95, r * 0.75); ctx.closePath();
+          ctx.stroke();
+          ctx.fillStyle = c4;
+          ctx.beginPath(); ctx.arc(0, 4, 6, 0, Math.PI * 2); ctx.fill();
+        } else if (shape === 'sine_ring' || shape === 'diamond_core') {
+          ctx.rotate(t * 0.7);
+          ctx.strokeStyle = shape === 'diamond_core' ? warning : primary;
+          ctx.lineWidth = 2.2;
+          ctx.strokeRect(-r * 0.68, -r * 0.68, r * 1.36, r * 1.36);
+          ctx.rotate(-t * 1.4);
+          ctx.strokeStyle = c4;
+          ctx.strokeRect(-r * 0.45, -r * 0.45, r * 0.9, r * 0.9);
+        } else if (shape === 'hex_pillar' || shape === 'ortho_cross') {
+          ctx.strokeStyle = c4;
+          ctx.lineWidth = 2.5;
+          if (shape === 'ortho_cross') {
+            ctx.rotate(t * 0.4);
+            ctx.beginPath();
+            ctx.moveTo(-r, 0); ctx.lineTo(r, 0);
+            ctx.moveTo(0, -r); ctx.lineTo(0, r);
+            ctx.stroke();
+            ctx.strokeStyle = warning;
+            ctx.strokeRect(-10, -10, 20, 20);
+          } else {
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+              const a = (Math.PI / 3) * i + t * 0.2;
+              const px = Math.cos(a) * r, py = Math.sin(a) * r;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          }
+        } else {
+          // Euler Boss: nested rotating star & unit circle
+          ctx.strokeStyle = warning;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2); ctx.stroke();
+          ctx.rotate(t * 0.6);
+          ctx.strokeStyle = c4;
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const a = (Math.PI / 4) * i;
+            const rr = i % 2 === 0 ? r : r * 0.48;
+            const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          ctx.fillStyle = fg;
+          ctx.font = '700 13px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('eⁱπ', 0, 0);
+        }
+        ctx.restore();
+      }
+
+      window.addEventListener('themechange', draw);
+      return { attach, detach, triggerVfx, spawnText, shake, draw };
+    })();
+
+    /* =========================================================================
+       8. BATTLE ENGINE
+       ========================================================================= */
+    function startBattle(node) {
+      const eDef = ENEMIES[node.enemy];
+      const hpScale = State.difficulty === 'gaokao' ? 1.15 : 1.0;
+      const maxHp = Math.round(eDef.maxHp * hpScale);
+
+      State.battle = {
+        node,
+        chapterId: MAP_STAGES[State.stageIndex].chapter,
+        enemy: {
+          ...eDef,
+          hp: maxHp,
+          maxHp,
+          block: 0,
+          str: 0,
+          vuln: 0,
+          intentIdx: 0
+        },
+        ap: 3,
+        maxAp: 3,
+        nextTurnBonusAp: 0,
+        playerBlock: hasRelic('ortho_charm') ? 8 : 0,
+        combo: 0,
+        flatBuff: 0,
+        doubleNext: false,
+        playedAttackThisTurn: false,
+        playedDefenseThisTurn: false,
+        pythagoreanTriggered: false,
+        drawPile: shuffle(State.deck.map(c => ({ ...c }))),
+        hand: [],
+        discardPile: [],
+        turn: 1,
+        log: `遭遇 ${eDef.name}！选择手牌并解开数学题触发「共鸣暴击」。`,
+        busy: false
+      };
+
+      drawCards(4);
+      State.screen = 'battle';
+      render();
+    }
+
+    function drawCards(count) {
+      const b = State.battle;
+      if (!b) return;
+      for (let i = 0; i < count; i++) {
+        if (b.hand.length >= 7) break;
+        if (b.drawPile.length === 0) {
+          if (b.discardPile.length === 0) break;
+          b.drawPile = shuffle(b.discardPile);
+          b.discardPile = [];
+        }
+        b.hand.push(b.drawPile.pop());
+      }
+    }
+
+    function getCurrentIntent() {
+      const e = State.battle.enemy;
+      return e.pattern[e.intentIdx % e.pattern.length];
+    }
+
+    function onCardClick(cardUid) {
+      const b = State.battle;
+      if (!b || b.busy) return;
+      const idx = b.hand.findIndex(c => c.uid === cardUid);
+      if (idx === -1) return;
+      const cardInst = b.hand[idx];
+      const def = CARD_DEFS[cardInst.defId];
+      if (b.ap < def.cost) return;
+
+      Sound.click();
+      const question = pickQuestionForCard(def, b.chapterId);
+      openQuizModal(cardInst, def, question);
+    }
+
+    function resolveCardPlay(cardInst, def, outcome) {
+      // outcome: 'perfect' | 'wrong' | 'skip'
+      const b = State.battle;
+      if (!b) return;
+      const idx = b.hand.findIndex(c => c.uid === cardInst.uid);
+      if (idx === -1) return;
+
+      b.ap -= def.cost;
+      const removed = b.hand.splice(idx, 1)[0];
+      b.discardPile.push(removed);
+
+      const u = cardInst.upgraded || 0;
+      const isPerfect = outcome === 'perfect';
+      const partial = outcome === 'wrong' && hasRelic('euler_eye');
+
+      // Combo update
+      if (isPerfect) {
+        b.combo += 1;
+        if (b.combo > State.stats.maxCombo) State.stats.maxCombo = b.combo;
+        if (hasRelic('unit_compass') && b.combo % 3 === 0) {
+          b.ap += 1;
+          BattleCanvas.spawnText('player', '+1 能量 (罗盘)', '--warning');
+        }
+      } else if (outcome === 'wrong') {
+        b.combo = 0;
+      }
+
+      // Compute effective numbers using unified getCardStats
+      const stats = getCardStats(def, u);
+      const spec = isPerfect ? stats.perfect : stats.base;
+      const blend = (baseVal, perfVal) => {
+        if (isPerfect) return perfVal;
+        if (partial) return Math.round(baseVal + (perfVal - baseVal) * 0.75);
+        return baseVal;
+      };
+
+      const baseDmg = stats.base.dmg || 0;
+      const perfDmg = stats.perfect.dmg || 0;
+      let dmgPerHit = blend(baseDmg, perfDmg);
+
+      const baseBlk = stats.base.block || 0;
+      const perfBlk = stats.perfect.block || 0;
+      let blockGain = blend(baseBlk, perfBlk);
+
+      const hits = spec.hits || stats.base.hits || 1;
+      const logs = [];
+
+      // Relic bonuses
+      if (isPerfect && def.family === 'trig' && hasRelic('induction_scroll')) {
+        if (dmgPerHit > 0) dmgPerHit += 3;
+        if (blockGain > 0) blockGain += 3;
+      }
+
+      // Aux burst combo scaling
+      if (isPerfect && stats.perfect.comboScale) {
+        dmgPerHit += b.combo * stats.perfect.comboScale;
+      }
+
+      // Attack resolution
+      if (dmgPerHit > 0) {
+        b.playedAttackThisTurn = true;
+        let perHit = dmgPerHit + b.flatBuff;
+        if (b.doubleNext) {
+          perHit *= 2;
+          b.doubleNext = false;
+          logs.push('二倍角翻倍生效！');
+        }
+        b.flatBuff = 0;
+
+        // Combo multiplier (gentle rewarding curve: +10% per combo above 1, max +50%)
+        if (isPerfect && b.combo >= 2) {
+          const mult = 1 + Math.min(0.5, (b.combo - 1) * 0.1);
+          perHit = Math.round(perHit * mult);
+        }
+        if (isPerfect && hasRelic('aux_amp')) {
+          perHit = Math.round(perHit * 1.2);
+        }
+        if (b.enemy.vuln > 0) {
+          perHit = Math.round(perHit * 1.25);
+        }
+
+        let totalDealt = 0;
+        for (let h = 0; h < hits; h++) {
+          let rem = perHit;
+          if (!spec.pierce && b.enemy.block > 0) {
+            if (spec.shieldBreaker) {
+              const effShieldDmg = Math.min(b.enemy.block, rem * 2);
+              b.enemy.block -= effShieldDmg;
+              rem = Math.max(0, rem - Math.ceil(effShieldDmg / 2));
+            } else {
+              const absorbed = Math.min(b.enemy.block, rem);
+              b.enemy.block -= absorbed;
+              rem -= absorbed;
+            }
+          }
+          b.enemy.hp = Math.max(0, b.enemy.hp - rem);
+          totalDealt += rem;
+        }
+
+        Sound.hit();
+        BattleCanvas.shake('enemy');
+        const formulaLabel = def.family === 'trig'
+          ? (isPerfect ? '共鸣: A·sin(ωx+φ)' : 'sin x')
+          : (def.family === 'vector' ? (isPerfect ? '共鸣: a · b = |a||b|cosθ' : 'a + b') : 'a/sinA = 2R');
+        BattleCanvas.triggerVfx(def.vfx, formulaLabel);
+        BattleCanvas.spawnText('enemy', `${isPerfect ? '共鸣暴击 ' : ''}-${totalDealt}`, isPerfect ? '--warning' : '--error');
+        logs.push(`打出【${def.name}】造成 ${totalDealt} 点伤害${hits > 1 ? ` (${hits}段)` : ''}`);
+      }
+
+      // Block resolution
+      if (blockGain > 0) {
+        b.playedDefenseThisTurn = true;
+        b.playerBlock += blockGain;
+        Sound.shield();
+        if (dmgPerHit === 0) BattleCanvas.triggerVfx(def.vfx);
+        BattleCanvas.spawnText('player', `+${blockGain} 护盾`, '--chart-1');
+        logs.push(`获得 ${blockGain} 点护盾`);
+      }
+
+      // Vulnerable
+      let vulnAdd = (isPerfect && stats.perfect.vuln) ? stats.perfect.vuln : 0;
+      if (isPerfect && def.family === 'vector' && hasRelic('dot_prism')) {
+        vulnAdd += 1;
+      }
+      if (vulnAdd > 0) {
+        b.enemy.vuln += vulnAdd;
+        logs.push(`施加 ${vulnAdd} 层易伤`);
+      }
+
+      // Heal
+      const healVal = blend(stats.base.heal || 0, stats.perfect.heal || 0);
+      if (healVal > 0) {
+        const before = State.hp;
+        State.hp = Math.min(State.maxHp, State.hp + healVal);
+        BattleCanvas.spawnText('player', `+${State.hp - before} HP`, '--success');
+        BattleCanvas.triggerVfx(def.vfx);
+        logs.push(`回复 ${State.hp - before} 点生命`);
+      }
+
+      // Draw
+      const drawVal = isPerfect ? (stats.perfect.draw || 0) : (stats.base.draw || 0);
+      if (drawVal > 0) {
+        drawCards(drawVal);
+        logs.push(`抽 ${drawVal} 张牌`);
+      }
+
+      // Gain AP
+      const apGain = isPerfect ? (stats.perfect.gainAp || 0) : 0;
+      if (apGain > 0) {
+        b.ap += apGain;
+        BattleCanvas.spawnText('player', `+${apGain} 能量`, '--warning');
+        logs.push(`回复 ${apGain} 点能量`);
+      }
+      if (isPerfect && stats.perfect.nextAp) {
+        b.nextTurnBonusAp += stats.perfect.nextAp;
+        logs.push(`下回合 +${stats.perfect.nextAp} 能量`);
+      }
+
+      // Buffs
+      if (isPerfect && stats.perfect.doubleNext) {
+        b.doubleNext = true;
+        BattleCanvas.triggerVfx(def.vfx);
+        BattleCanvas.spawnText('player', '下张攻击×2', '--warning');
+        logs.push('下张攻击卡伤害翻倍！');
+      } else if (!isPerfect && stats.base.flatBuff) {
+        b.flatBuff += stats.base.flatBuff;
+        BattleCanvas.triggerVfx(def.vfx);
+        logs.push(`下张攻击 +${stats.base.flatBuff} 伤害`);
+      }
+
+      // Pythagorean Core relic check
+      if (hasRelic('pythagorean_core') && !b.pythagoreanTriggered && b.playedAttackThisTurn && b.playedDefenseThisTurn) {
+        b.pythagoreanTriggered = true;
+        b.playerBlock += 6;
+        BattleCanvas.spawnText('player', '+6 盾 (勾股核心)', '--chart-2');
+        logs.push('触发「勾股核心」+6 护盾');
+      }
+
+      b.log = logs.join(' · ');
+
+      // Check Victory
+      if (b.enemy.hp <= 0) {
+        b.busy = true;
+        render();
+        setTimeout(() => onBattleWin(), 650);
+        return;
+      }
+
+      render();
+    }
+
+    function endPlayerTurn() {
+      const b = State.battle;
+      if (!b || b.busy) return;
+      b.busy = true;
+      Sound.click();
+
+      // Discard remaining hand
+      while (b.hand.length > 0) {
+        b.discardPile.push(b.hand.pop());
+      }
+
+      // Enemy action
+      const intent = getCurrentIntent();
+      const e = b.enemy;
+      e.block = 0; // enemy resets block at start of its turn
+
+      setTimeout(() => {
+        if (!State.battle) return;
+        const logs = [];
+        if (intent.block) {
+          e.block += intent.block;
+          BattleCanvas.spawnText('enemy', `+${intent.block} 护盾`, '--warning');
+          logs.push(`${e.name} 获得 ${intent.block} 护盾`);
+        }
+        if (intent.str) {
+          e.str += intent.str;
+          BattleCanvas.spawnText('enemy', `力量 +${intent.str}`, '--error');
+          logs.push(`攻击力提升 +${intent.str}`);
+        }
+        if (intent.dmg) {
+          const hits = intent.hits || 1;
+          let totalHpLoss = 0;
+          let totalBlocked = 0;
+          for (let i = 0; i < hits; i++) {
+            const incoming = intent.dmg + e.str;
+            const blocked = Math.min(b.playerBlock, incoming);
+            b.playerBlock -= blocked;
+            totalBlocked += blocked;
+            const rem = incoming - blocked;
+            State.hp = Math.max(0, State.hp - rem);
+            totalHpLoss += rem;
+          }
+          BattleCanvas.triggerVfx('enemy_attack');
+          if (totalHpLoss > 0) {
+            Sound.hit();
+            BattleCanvas.shake('player');
+            BattleCanvas.spawnText('player', `-${totalHpLoss} HP`, '--error');
+          } else {
+            Sound.shield();
+            BattleCanvas.spawnText('player', '完美格挡!', '--chart-1');
+          }
+          logs.push(`${e.name} 使用「${intent.label}」${totalBlocked > 0 ? `（格挡 ${totalBlocked}）` : ''}造成 ${totalHpLoss} 伤害`);
+        }
+
+        if (e.vuln > 0) e.vuln -= 1;
+        e.intentIdx += 1;
+
+        if (State.hp <= 0) {
+          b.log = '生命值归零……整理错题，下次一定能攻克它！';
+          render();
+          setTimeout(() => {
+            BattleCanvas.detach();
+            State.battle = null;
+            State.screen = 'gameover';
+            render();
+          }, 700);
+          return;
+        }
+
+        // Start next player turn
+        b.turn += 1;
+        b.playerBlock = 0;
+        b.ap = b.maxAp + b.nextTurnBonusAp;
+        b.nextTurnBonusAp = 0;
+        b.playedAttackThisTurn = false;
+        b.playedDefenseThisTurn = false;
+        b.pythagoreanTriggered = false;
+        drawCards(4);
+        b.log = logs.join(' · ') + ' — 轮到你的回合！';
+        b.busy = false;
+        render();
+      }, 420);
+    }
+
+    function onBattleWin() {
+      Sound.victory();
+      BattleCanvas.detach();
+      const node = State.battle.node;
+      State.completedNodes.push(node.id);
+
+      if (hasRelic('zero_chalice')) {
+        State.hp = Math.min(State.maxHp, State.hp + 10);
+      }
+
+      if (node.type === 'boss') {
+        State.battle = null;
+        State.screen = 'victory';
+        render();
+        return;
+      }
+
+      const goldGain = node.type === 'elite' ? 45 : 25;
+      State.gold += goldGain;
+
+      // Relic reward on elite
+      let newRelic = null;
+      if (node.type === 'elite') {
+        const available = Object.keys(RELIC_DEFS).filter(id => !State.relics.includes(id));
+        if (available.length > 0) {
+          newRelic = available[Math.floor(Math.random() * available.length)];
+          State.relics.push(newRelic);
+        }
+      }
+
+      // 3 distinct card choices
+      const allCardIds = Object.keys(CARD_DEFS);
+      const choices = shuffle(allCardIds).slice(0, 3);
+
+      State.reward = {
+        enemyName: State.battle.enemy.name,
+        goldGain,
+        newRelic,
+        choices,
+        picked: false
+      };
+      State.battle = null;
+      State.screen = 'reward';
+      render();
+    }
+
+    function advanceMapStage() {
+      State.stageIndex += 1;
+      State.screen = 'map';
+      render();
+    }
+
+    /* =========================================================================
+       9. MODAL SYSTEM (Quiz Challenge, Deck, Formula Handbook, Mistakes)
+       ========================================================================= */
+    let activeModalKeyHandler = null;
+    function setModalKeyHandler(fn) {
+      if (activeModalKeyHandler) {
+        window.removeEventListener('keydown', activeModalKeyHandler);
+      }
+      activeModalKeyHandler = fn;
+      if (fn) window.addEventListener('keydown', fn);
+    }
+
+    function closeModal() {
+      setModalKeyHandler(null);
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+      root.innerHTML = '';
+    }
+
+    function showModal(html) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = html;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+    }
+
+    function openQuizModal(cardInst, def, question, customCallback = null) {
+      let hintVisible = false;
+      let answered = false;
+
+      const topicInfo = TOPIC_META[question.topic];
+
+      const renderQuiz = (selectedIdx = null) => {
+        const cardHeader = def
+          ? `<div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+               <div class="flex items-center gap-2 min-w-0">
+                 <span class="px-2 py-0.5 rounded text-xs font-semibold" style="background-color: var(${topicInfo.colorVar}); color: var(--primary-foreground);">${question.tag}</span>
+                 <span class="font-semibold text-sm truncate">施放【${def.name}${cardInst.upgraded ? '+' : ''}】</span>
+               </div>
+               <span class="text-xs text-[var(--muted-foreground)] shrink-0">答对触发共鸣强化</span>
+             </div>`
+          : `<div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+               <span class="px-2 py-0.5 rounded text-xs font-semibold" style="background-color: var(${topicInfo.colorVar}); color: var(--primary-foreground);">${question.tag}</span>
+               <span class="font-semibold text-sm">几何试炼</span>
+             </div>`;
+
+        const optionsHtml = question.shuffledOptions.map((opt, idx) => {
+          const letter = ['A', 'B', 'C', 'D'][idx];
+          let styleAttr = '';
+          let statusMark = '';
+          if (answered) {
+            if (opt.isCorrect) {
+              styleAttr = `border-color: var(--success); background-color: color-mix(in srgb, var(--success) 15%, var(--content));`;
+              statusMark = `<span class="font-bold" style="color: var(--success);">✓ 正确</span>`;
+            } else if (idx === selectedIdx) {
+              styleAttr = `border-color: var(--error); background-color: color-mix(in srgb, var(--error) 15%, var(--content));`;
+              statusMark = `<span class="font-bold" style="color: var(--error);">✗ 你的选择</span>`;
+            }
+          }
+          return `
+            <button data-opt="${idx}" ${answered ? 'disabled' : ''}
+              class="option-btn w-full text-left rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-sm"
+              style="${styleAttr}">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-md surface-card flex items-center justify-center text-xs font-bold shrink-0">${letter}</span>
+                <span class="math-expr font-medium">${opt.text}</span>
+              </span>
+              <span class="text-xs shrink-0">${statusMark}</span>
+            </button>
+          `;
+        }).join('');
+
+        const isRight = answered && selectedIdx !== null && question.shuffledOptions[selectedIdx].isCorrect;
+
+        const feedbackHtml = answered ? `
+          <div class="rounded-xl p-3 text-xs leading-relaxed animate-in"
+               style="background-color: color-mix(in srgb, ${isRight ? 'var(--success)' : 'var(--warning)'} 12%, var(--content)); border: 1px solid ${isRight ? 'var(--success)' : 'var(--warning)'};">
+            <div class="font-semibold text-sm mb-1" style="color: ${isRight ? 'var(--success)' : 'var(--warning)'};">
+              ${isRight ? '共鸣成功！卡牌激发完美威力！' : (hasRelic('euler_eye') ? '解答偏差（欧拉之眼生效：保留 75% 强化）' : '解答偏差 — 已收录至「错题本」，卡牌以基础威力释放')}
+            </div>
+            <div class="text-[var(--foreground)]"><span class="font-semibold">解析：</span><span class="math-expr">${question.explain}</span></div>
+          </div>
+          <button id="quiz-continue" class="btn-primary w-full rounded-xl py-2.5 font-semibold text-sm">
+            ${def ? (isRight ? '释放共鸣卡牌 (Enter)' : '以基础威力释放 (Enter)') : '继续冒险 (Enter)'}
+          </button>
+        ` : `
+          ${hintVisible ? `
+            <div class="rounded-xl p-3 text-xs surface-subtle animate-in">
+              <span class="font-semibold" style="color: var(--primary);">思路提示：</span>
+              <span class="math-expr text-[var(--foreground)]">${question.hint}</span>
+            </div>
+          ` : ''}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <button id="quiz-hint" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">
+                ${hintVisible ? '提示已展开' : '查看提示'}
+              </button>
+              <button id="quiz-formula-quick" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">
+                查公式
+              </button>
+            </div>
+            ${def ? `
+              <button id="quiz-skip" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline px-2 py-1">
+                跳过答题（基础释放）
+              </button>
+            ` : ''}
+          </div>
+        `;
+
+        showModal(`
+          <div class="surface-card rounded-2xl w-full max-w-lg p-4 sm:p-5 space-y-3.5 shadow-2xl animate-in max-h-[90vh] overflow-y-auto">
+            ${cardHeader}
+            <div class="text-base font-medium leading-relaxed math-expr pt-1">${question.q}</div>
+            <div class="space-y-2">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `);
+
+        const submitPick = (pick) => {
+          if (answered || pick < 0 || pick >= question.shuffledOptions.length) return;
+          answered = true;
+          const correct = question.shuffledOptions[pick].isCorrect;
+
+          State.stats.totalAnswered += 1;
+          State.stats.byTopic[question.topic].total += 1;
+          if (correct) {
+            State.stats.totalCorrect += 1;
+            State.stats.byTopic[question.topic].correct += 1;
+            Sound.correct((State.battle ? State.battle.combo : 0) + 1);
+          } else {
+            Sound.wrong();
+            if (!State.mistakes.some(m => m.qId === question.id)) {
+              State.mistakes.push({
+                qId: question.id,
+                wrongChoice: question.shuffledOptions[pick].text,
+                reviewed: false
+              });
+            }
+          }
+          updateHud();
+          renderQuiz(pick);
+        };
+
+        const finishQuiz = () => {
+          Sound.click();
+          closeModal();
+          if (customCallback) {
+            customCallback(isRight);
+          } else {
+            resolveCardPlay(cardInst, def, isRight ? 'perfect' : 'wrong');
+          }
+        };
+
+        // Keyboard shortcuts: 1-4 / A-D to answer, Enter to continue
+        setModalKeyHandler((e) => {
+          if (!answered) {
+            const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+            const k = e.key.toLowerCase();
+            if (k in keyMap) {
+              e.preventDefault();
+              submitPick(keyMap[k]);
+            }
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            finishQuiz();
+          }
+        });
+
+        // Wire option buttons
+        document.querySelectorAll('[data-opt]').forEach(btn => {
+          btn.addEventListener('click', () => submitPick(Number(btn.getAttribute('data-opt'))));
+        });
+
+        const hintBtn = document.getElementById('quiz-hint');
+        if (hintBtn) {
+          hintBtn.addEventListener('click', () => {
+            hintVisible = true;
+            Sound.click();
+            renderQuiz(null);
+          });
+        }
+
+        const quickFormulaBtn = document.getElementById('quiz-formula-quick');
+        if (quickFormulaBtn) {
+          quickFormulaBtn.addEventListener('click', () => {
+            Sound.click();
+            setModalKeyHandler(null);
+            openFormulaModal(() => renderQuiz(null));
+          });
+        }
+
+        const skipBtn = document.getElementById('quiz-skip');
+        if (skipBtn) {
+          skipBtn.addEventListener('click', () => {
+            Sound.click();
+            closeModal();
+            resolveCardPlay(cardInst, def, 'skip');
+          });
+        }
+
+        const contBtn = document.getElementById('quiz-continue');
+        if (contBtn) {
+          contBtn.addEventListener('click', finishQuiz);
+        }
+      };
+
+      renderQuiz(null);
+    }
+
+    function openFormulaModal(onReturn = null) {
+      const sectionsHtml = FORMULA_SECTIONS.map(sec => `
+        <div class="space-y-2">
+          <h3 class="font-semibold text-sm" style="color: var(--primary);">${sec.title}</h3>
+          <div class="space-y-1.5">
+            ${sec.items.map(([k, v]) => `
+              <div class="surface-subtle rounded-lg px-3 py-2 text-xs leading-relaxed">
+                <span class="font-semibold text-[var(--foreground)]">${k}：</span>
+                <span class="math-expr text-[var(--muted-foreground)]">${v}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      showModal(`
+        <div class="surface-card rounded-2xl w-full max-w-2xl p-4 sm:p-5 space-y-4 shadow-2xl animate-in max-h-[88vh] flex flex-col">
+          <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2.5 shrink-0">
+            <div>
+              <h2 class="font-bold text-base">三角函数与平面向量 · 公式手册</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">战斗中随时可查阅，熟记公式是共鸣暴击的秘诀</p>
+            </div>
+            <button id="modal-close" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">${onReturn ? '返回答题' : '关闭'}</button>
+          </div>
+          <div class="overflow-y-auto space-y-4 pr-1">${sectionsHtml}</div>
+        </div>
+      `);
+      document.getElementById('modal-close').addEventListener('click', () => {
+        Sound.click();
+        if (onReturn) onReturn();
+        else closeModal();
+      });
+    }
+
+    function openDeckModal(mode = 'view', onSelectCard = null) {
+      const titleMap = {
+        view: `当前牌库 (${State.deck.length} 张)`,
+        upgrade: '选择一张卡牌进行强化升级',
+        remove: '选择一张卡牌从牌库中精简移除'
+      };
+      const cardsHtml = State.deck.map(c => {
+        const d = CARD_DEFS[c.defId];
+        const disabled = mode === 'upgrade' && c.upgraded >= 2;
+        return `
+          <button data-deck-uid="${c.uid}" ${disabled ? 'disabled' : ''}
+            class="game-card rounded-xl p-3 text-left flex flex-col justify-between gap-2 ${mode === 'view' ? 'cursor-default' : ''}">
+            <div class="card-stripe" style="background-color: var(${familyColor(d.family)});"></div>
+            <div class="flex items-center justify-between gap-1 pt-1">
+              <span class="font-semibold text-xs">${d.name}${c.upgraded ? `+${c.upgraded > 1 ? c.upgraded : ''}` : ''}</span>
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold" style="background-color: var(--primary); color: var(--primary-foreground);">${d.cost}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug">${d.desc(c.upgraded || 0)}</div>
+            <div class="text-xs opacity-75">${familyLabel(d.family)} · ${typeLabel(d.type)}</div>
+          </button>
+        `;
+      }).join('');
+
+      showModal(`
+        <div class="surface-card rounded-2xl w-full max-w-2xl p-4 sm:p-5 space-y-4 shadow-2xl animate-in max-h-[88vh] flex flex-col">
+          <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2.5 shrink-0">
+            <h2 class="font-bold text-base">${titleMap[mode]}</h2>
+            <button id="modal-close" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">关闭</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto pr-1">${cardsHtml}</div>
+        </div>
+      `);
+      document.getElementById('modal-close').addEventListener('click', () => {
+        Sound.click();
+        closeModal();
+      });
+      if (mode !== 'view' && onSelectCard) {
+        document.querySelectorAll('[data-deck-uid]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const uid = Number(btn.getAttribute('data-deck-uid'));
+            Sound.correct(2);
+            closeModal();
+            onSelectCard(uid);
+          });
+        });
+      }
+    }
+
+    function openMistakesModal() {
+      const listHtml = State.mistakes.length === 0
+        ? `<div class="text-center py-8 text-[var(--muted-foreground)] text-sm">目前还没有错题记录，保持全胜共鸣！</div>`
+        : State.mistakes.map((m, i) => {
+            const q = QUESTION_BANK.find(x => x.id === m.qId);
+            if (!q) return '';
+            return `
+              <div class="surface-subtle rounded-xl p-3 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold" style="color: var(${TOPIC_META[q.topic].colorVar});">${q.tag}</span>
+                  ${m.reviewed
+                    ? `<span class="font-semibold" style="color: var(--success);">✓ 已攻克</span>`
+                    : `<button data-retry-idx="${i}" class="btn-primary rounded-md px-2.5 py-1 text-xs font-medium">重练 (+4 HP)</button>`
+                  }
+                </div>
+                <div class="text-sm font-medium math-expr text-[var(--foreground)]">${q.q}</div>
+                <div class="text-[var(--muted-foreground)]">
+                  <span>正解：<strong class="math-expr text-[var(--foreground)]">${q.options[q.answer]}</strong></span>
+                  <span class="mx-2">|</span>
+                  <span>解析：<span class="math-expr">${q.explain}</span></span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      showModal(`
+        <div class="surface-card rounded-2xl w-full max-w-2xl p-4 sm:p-5 space-y-4 shadow-2xl animate-in max-h-[88vh] flex flex-col">
+          <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2.5 shrink-0">
+            <div>
+              <h2 class="font-bold text-base">错题手账 (${State.mistakes.filter(m => !m.reviewed).length} 题待攻克)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">答错的题目会自动收录，点击「重练」答对即可攻克并回复 4 点生命！</p>
+            </div>
+            <button id="modal-close" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">关闭</button>
+          </div>
+          <div class="overflow-y-auto space-y-2.5 pr-1">${listHtml}</div>
+        </div>
+      `);
+
+      document.getElementById('modal-close').addEventListener('click', () => {
+        Sound.click();
+        closeModal();
+        if (State.screen === 'battle') render();
+      });
+      document.querySelectorAll('[data-retry-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-retry-idx'));
+          const m = State.mistakes[idx];
+          const baseQ = QUESTION_BANK.find(x => x.id === m.qId);
+          if (!baseQ) return;
+          const indexed = baseQ.options.map((text, i) => ({ text, isCorrect: i === baseQ.answer }));
+          const q = { ...baseQ, shuffledOptions: shuffle(indexed), correctText: baseQ.options[baseQ.answer] };
+          openQuizModal(null, null, q, (isRight) => {
+            if (isRight) {
+              m.reviewed = true;
+              State.hp = Math.min(State.maxHp, State.hp + 4);
+              updateHud();
+            }
+            openMistakesModal();
+          });
+        });
+      });
+    }
+
+    /* =========================================================================
+       10. UI HELPERS & RENDERERS
+       ========================================================================= */
+    function familyColor(f) {
+      if (f === 'trig') return '--chart-1';
+      if (f === 'vector') return '--chart-3';
+      return '--chart-2';
+    }
+    function familyLabel(f) {
+      if (f === 'trig') return '三角波系';
+      if (f === 'vector') return '向量刃系';
+      return '综合定理';
+    }
+    function typeLabel(t) {
+      if (t === 'attack') return '攻击';
+      if (t === 'defense') return '防御';
+      return '技能';
+    }
+
+    function updateHud() {
+      const hud = document.getElementById('hud');
+      if (State.screen === 'title') {
+        hud.classList.add('hidden');
+        return;
+      }
+      hud.classList.remove('hidden');
+      document.getElementById('hud-hp').textContent = `${State.hp} / ${State.maxHp}`;
+      document.getElementById('hud-gold').textContent = `${State.gold}`;
+      const stageObj = MAP_STAGES[Math.min(State.stageIndex, MAP_STAGES.length - 1)];
+      const ch = CHAPTERS[stageObj.chapter - 1];
+      document.getElementById('hud-floor').textContent = `${stageObj.chapter}`;
+      document.getElementById('hud-chapter').textContent = ch.name;
+      document.getElementById('hud-deck-count').textContent = `${State.deck.length}`;
+
+      const unreviewed = State.mistakes.filter(m => !m.reviewed).length;
+      const badge = document.getElementById('hud-mistake-badge');
+      if (unreviewed > 0) {
+        badge.textContent = `${unreviewed}`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const relicsEl = document.getElementById('hud-relics');
+      relicsEl.innerHTML = State.relics.map(rid => {
+        const r = RELIC_DEFS[rid];
+        return `<span title="${r.name}：${r.desc}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-subtle text-xs cursor-help">
+          <span style="color: var(--primary);">${r.icon}</span>
+          <span class="hidden sm:inline">${r.name}</span>
+        </span>`;
+      }).join('');
+    }
+
+    function render() {
+      updateHud();
+      const root = document.getElementById('screen-root');
+      if (State.screen !== 'battle') BattleCanvas.detach();
+
+      if (State.screen === 'title') renderTitle(root);
+      else if (State.screen === 'map') renderMap(root);
+      else if (State.screen === 'battle') renderBattle(root);
+      else if (State.screen === 'reward') renderReward(root);
+      else if (State.screen === 'camp') renderCamp(root);
+      else if (State.screen === 'event') renderEvent(root);
+      else if (State.screen === 'victory' || State.screen === 'gameover') renderEndReport(root);
+    }
+
+    function renderTitle(root) {
+      root.innerHTML = `
+        <section class="surface-card rounded-2xl p-5 sm:p-8 space-y-6 animate-in">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-1 rounded-md surface-subtle text-[var(--muted-foreground)]">
+                <span>高中数学 · 肉鸽策略卡牌</span>
+                <span>·</span>
+                <span style="color: var(--primary);">三角函数 × 平面向量</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+                弦影向量：几何秘境
+              </h1>
+              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                在实时演算的单位圆与向量坐标系战场中构筑卡组。每打出一张卡牌，解答对应的三角函数或平面向量谜题即可触发「共鸣暴击」——答错也有完整分步解析并收入错题本，让你边打怪通关边吃透高中数学。
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button id="start-standard" class="btn-primary rounded-xl px-4 py-3 text-left space-y-0.5">
+                  <div class="font-semibold text-sm">开始冒险 · 标准循序模式</div>
+                  <div class="text-xs opacity-85">从弧度基础到综合 Boss，带公式手册与提示</div>
+                </button>
+                <button id="start-gaokao" class="btn-secondary rounded-xl px-4 py-3 text-left space-y-0.5">
+                  <div class="font-semibold text-sm">挑战模式 · 高考实战强度</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">中高频变换与向量题权重更高，敌人更强</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="md:col-span-5">
+              <div class="surface-subtle rounded-xl p-4 space-y-3">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">四层知识秘境路线</div>
+                <div class="space-y-2">
+                  ${CHAPTERS.map(c => `
+                    <div class="flex items-start gap-2.5 text-xs">
+                      <span class="w-5 h-5 rounded-md flex items-center justify-center font-bold shrink-0"
+                            style="background-color: var(${TOPIC_META[c.topic].colorVar}); color: var(--primary-foreground);">${c.id}</span>
+                      <div>
+                        <div class="font-semibold text-[var(--foreground)]">${c.name}</div>
+                        <div class="text-[var(--muted-foreground)]">${c.subtitle}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[var(--card-border)] text-xs">
+            <div class="surface-subtle rounded-xl p-3 space-y-1">
+              <div class="font-semibold text-sm">16 张数学策略卡牌</div>
+              <p class="text-[var(--muted-foreground)]">正弦斩、二倍角增幅、点乘共振、辅助角爆发……每张卡绑定对应数学知识点与几何特效。</p>
+            </div>
+            <div class="surface-subtle rounded-xl p-3 space-y-1">
+              <div class="font-semibold text-sm">8 件定理遗物构筑</div>
+              <p class="text-[var(--muted-foreground)]">单位圆罗盘、勾股核心、点乘棱镜、欧拉之眼，击败精英与奇遇打造高连击流派。</p>
+            </div>
+            <div class="surface-subtle rounded-xl p-3 space-y-1">
+              <div class="font-semibold text-sm">48 题精选 + 错题手账</div>
+              <p class="text-[var(--muted-foreground)]">内置可随时查阅的公式手册，答错自动归档并支持重练回血，通关生成掌握度报告。</p>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('start-standard').addEventListener('click', () => { Sound.click(); resetRun('standard'); });
+      document.getElementById('start-gaokao').addEventListener('click', () => { Sound.click(); resetRun('gaokao'); });
+    }
+
+    function renderMap(root) {
+      const stagesHtml = MAP_STAGES.map((st, idx) => {
+        const ch = CHAPTERS[st.chapter - 1];
+        const isCurrent = idx === State.stageIndex;
+        const isDone = idx < State.stageIndex;
+
+        const nodesHtml = st.nodes.map(n => {
+          const picked = State.completedNodes.includes(n.id);
+          const typeIcon = { battle: '⚔', elite: '★', camp: '⚒', event: '?', boss: '♛' }[n.type];
+          const typeText = { battle: '遭遇战', elite: '精英试炼', camp: '数学工坊', event: '几何奇遇', boss: '终极 Boss' }[n.type];
+          const badgeColor = n.type === 'boss' ? '--error' : (n.type === 'elite' ? '--warning' : (n.type === 'camp' ? '--success' : '--primary'));
+
+          return `
+            <button data-node-id="${n.id}" ${!isCurrent ? 'disabled' : ''}
+              class="surface-subtle rounded-xl p-3 text-left flex items-center justify-between gap-3 transition-all ${isCurrent ? 'map-node-active cursor-pointer hover:border-[var(--primary)]' : 'opacity-65 cursor-default'}"
+              style="${picked ? 'border-color: var(--success);' : (isCurrent ? 'border-color: var(--primary);' : '')}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0"
+                      style="background-color: color-mix(in srgb, var(${badgeColor}) 18%, var(--card)); color: var(${badgeColor});">
+                  ${picked ? '✓' : typeIcon}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-semibold text-sm truncate">${n.label}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${typeText} · ${ch.name}</div>
+                </div>
+              </div>
+              ${isCurrent ? `<span class="text-xs font-semibold px-2 py-1 rounded-md shrink-0" style="background-color: var(--primary); color: var(--primary-foreground);">前往</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ${isDone ? 'opacity-70' : ''}">
+            <div class="sm:w-36 shrink-0 text-xs">
+              <span class="font-semibold" style="color: var(${TOPIC_META[ch.topic].colorVar});">第 ${idx + 1} 步</span>
+              <span class="text-[var(--muted-foreground)] ml-1.5">${ch.name}</span>
+            </div>
+            <div class="flex-1 grid grid-cols-1 ${st.nodes.length > 1 ? 'sm:grid-cols-2' : ''} gap-2.5">
+              ${nodesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const curCh = CHAPTERS[MAP_STAGES[Math.min(State.stageIndex, MAP_STAGES.length - 1)].chapter - 1];
+
+      root.innerHTML = `
+        <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4 animate-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="font-bold text-base">秘境探索路线</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">当前章节：${curCh.name}（${curCh.subtitle}）</p>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">进度：${State.stageIndex} / ${MAP_STAGES.length}</div>
+          </div>
+          <div class="space-y-3">${stagesHtml}</div>
+        </section>
+      `;
+
+      document.querySelectorAll('[data-node-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nid = btn.getAttribute('data-node-id');
+          const stageObj = MAP_STAGES[State.stageIndex];
+          const node = stageObj.nodes.find(x => x.id === nid);
+          if (!node) return;
+          Sound.click();
+          if (node.type === 'battle' || node.type === 'elite' || node.type === 'boss') {
+            startBattle(node);
+          } else if (node.type === 'camp') {
+            State.completedNodes.push(node.id);
+            State.screen = 'camp';
+            render();
+          } else if (node.type === 'event') {
+            State.completedNodes.push(node.id);
+            State.currentEvent = EVENTS[node.eventIdx];
+            State.screen = 'event';
+            render();
+          }
+        });
+      });
+    }
+
+    function renderBattle(root) {
+      const b = State.battle;
+      const e = b.enemy;
+      const intent = getCurrentIntent();
+      const intentDesc = intent.dmg
+        ? `即将攻击：${intent.dmg + e.str}${intent.hits > 1 ? ` × ${intent.hits}` : ''} 伤${intent.block ? ` + ${intent.block} 盾` : ''}`
+        : `蓄力防御：+${intent.block || 0} 盾${intent.str ? `，力量 +${intent.str}` : ''}`;
+
+      const playerHpPct = Math.max(0, Math.min(100, (State.hp / State.maxHp) * 100));
+      const enemyHpPct = Math.max(0, Math.min(100, (e.hp / e.maxHp) * 100));
+      const comboBonusPct = b.combo >= 2 ? Math.min(50, (b.combo - 1) * 10) : 0;
+
+      const handHtml = b.hand.map(c => {
+        const d = CARD_DEFS[c.defId];
+        const canAfford = b.ap >= d.cost && !b.busy;
+        return `
+          <button data-card-uid="${c.uid}" ${!canAfford ? 'disabled' : ''}
+            class="game-card rounded-xl p-3 text-left flex flex-col justify-between gap-2 min-h-[126px]">
+            <div class="card-stripe" style="background-color: var(${familyColor(d.family)});"></div>
+            <div class="flex items-start justify-between gap-1 pt-1">
+              <div class="min-w-0">
+                <div class="font-bold text-xs sm:text-sm leading-tight truncate">${d.name}${c.upgraded ? `<span style="color: var(--success);">+${c.upgraded > 1 ? c.upgraded : ''}</span>` : ''}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${familyLabel(d.family)}</div>
+              </div>
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                    style="background-color: ${canAfford ? 'var(--primary)' : 'var(--border)'}; color: var(--primary-foreground);">
+                ${d.cost}
+              </span>
+            </div>
+            <div class="text-xs leading-snug text-[var(--foreground)]">${d.desc(c.upgraded || 0)}</div>
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+              <span>${typeLabel(d.type)}</span>
+              <span style="color: var(${familyColor(d.family)});">点击解题出牌</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      root.innerHTML = `
+        <section class="space-y-3 animate-in">
+          <!-- Battle Arena Panel -->
+          <div class="surface-card rounded-2xl p-3 sm:p-4 space-y-3">
+            <!-- Combatants Status Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Player Status -->
+              <div class="surface-subtle rounded-xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold">单位圆行者 (第 ${b.turn} 回合)</span>
+                  <span class="tabular-nums font-semibold">
+                    ♥ ${State.hp}/${State.maxHp}
+                    ${b.playerBlock > 0 ? `<span class="ml-1.5" style="color: var(--chart-1);">🛡 ${b.playerBlock}</span>` : ''}
+                  </span>
+                </div>
+                <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--border);">
+                  <div class="bar-fill h-full rounded-full" style="width: ${playerHpPct}%; background-color: var(--success);"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="px-1.5 py-0.5 rounded surface-card">
+                    共鸣连击：<strong style="color: var(--warning);">${b.combo}</strong>${comboBonusPct > 0 ? ` (+${comboBonusPct}%伤)` : ''}
+                  </span>
+                  ${b.doubleNext ? `<span class="px-1.5 py-0.5 rounded font-semibold" style="background-color: color-mix(in srgb, var(--warning) 20%, var(--card)); color: var(--warning);">二倍角: 下张攻击×2</span>` : ''}
+                  ${b.flatBuff > 0 ? `<span class="px-1.5 py-0.5 rounded font-semibold" style="color: var(--chart-2);">下张攻击+${b.flatBuff}</span>` : ''}
+                </div>
+              </div>
+
+              <!-- Enemy Status -->
+              <div class="surface-subtle rounded-xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs gap-2">
+                  <span class="font-semibold truncate">${e.name}</span>
+                  <span class="tabular-nums font-semibold shrink-0">
+                    ♥ ${e.hp}/${e.maxHp}
+                    ${e.block > 0 ? `<span class="ml-1.5" style="color: var(--warning);">🛡 ${e.block}</span>` : ''}
+                  </span>
+                </div>
+                <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--border);">
+                  <div class="bar-fill h-full rounded-full" style="width: ${enemyHpPct}%; background-color: var(--error);"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+                  <span class="font-medium" style="color: ${intent.dmg ? 'var(--error)' : 'var(--warning)'};">
+                    意图 · ${intentDesc}
+                  </span>
+                  <div class="flex items-center gap-1.5">
+                    ${e.vuln > 0 ? `<span class="px-1.5 py-0.5 rounded font-semibold" style="background-color: color-mix(in srgb, var(--error) 18%, var(--card)); color: var(--error);">易伤 ${e.vuln}</span>` : ''}
+                    ${e.str > 0 ? `<span class="px-1.5 py-0.5 rounded font-semibold" style="color: var(--warning);">力量 +${e.str}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Geometric Canvas -->
+            <div class="rounded-xl overflow-hidden border border-[var(--card-border)]">
+              <canvas id="battle-canvas" class="w-full block" style="height: 170px;"></canvas>
+            </div>
+
+            <!-- Action & Energy Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-sm shrink-0"
+                     style="background-color: var(--primary); color: var(--primary-foreground);">
+                  <span>⚡</span>
+                  <span class="tabular-nums">${b.ap} / ${b.maxAp}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate" title="${b.log}">${b.log}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">抽牌 ${b.drawPile.length} · 弃牌 ${b.discardPile.length}</span>
+                <button id="btn-end-turn" ${b.busy ? 'disabled' : ''} class="btn-secondary rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold">
+                  结束回合
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hand of Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${handHtml || `<div class="col-span-full surface-card rounded-xl p-5 text-center text-xs text-[var(--muted-foreground)]">手牌已打完，点击「结束回合」进入下一回合</div>`}
+          </div>
+        </section>
+      `;
+
+      BattleCanvas.attach(document.getElementById('battle-canvas'));
+
+      document.querySelectorAll('[data-card-uid]').forEach(btn => {
+        btn.addEventListener('click', () => onCardClick(Number(btn.getAttribute('data-card-uid'))));
+      });
+      document.getElementById('btn-end-turn').addEventListener('click', endPlayerTurn);
+    }
+
+    function renderReward(root) {
+      const r = State.reward;
+      const relicHtml = r.newRelic ? `
+        <div class="surface-subtle rounded-xl p-3 flex items-center gap-3" style="border-color: var(--warning);">
+          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold shrink-0"
+                style="background-color: color-mix(in srgb, var(--warning) 18%, var(--card)); color: var(--warning);">
+            ${RELIC_DEFS[r.newRelic].icon}
+          </span>
+          <div>
+            <div class="text-xs font-semibold" style="color: var(--warning);">获得精英定理遗物！</div>
+            <div class="font-bold text-sm">${RELIC_DEFS[r.newRelic].name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${RELIC_DEFS[r.newRelic].desc}</div>
+          </div>
+        </div>
+      ` : '';
+
+      const cardsHtml = r.choices.map(cid => {
+        const d = CARD_DEFS[cid];
+        return `
+          <button data-pick-card="${cid}" class="game-card rounded-xl p-4 text-left flex flex-col justify-between gap-2.5">
+            <div class="card-stripe" style="background-color: var(${familyColor(d.family)});"></div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-bold text-sm">${d.name}</span>
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                    style="background-color: var(--primary); color: var(--primary-foreground);">${d.cost}</span>
+            </div>
+            <div class="text-xs leading-relaxed">${d.desc(0)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${familyLabel(d.family)} · ${typeLabel(d.type)}</div>
+          </button>
+        `;
+      }).join('');
+
+      root.innerHTML = `
+        <section class="surface-card rounded-2xl p-5 space-y-4 animate-in">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold" style="color: var(--success);">战斗胜利！</div>
+            <h2 class="text-xl font-bold">击败了 ${r.enemyName}</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">获得 ${r.goldGain} 金币${hasRelic('zero_chalice') ? '，零向量圣杯为你回复了 10 点生命' : ''}。选择 1 张新卡牌加入你的牌库：</p>
+          </div>
+          ${relicHtml}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${cardsHtml}</div>
+          <div class="flex justify-end pt-2 border-t border-[var(--card-border)]">
+            <button id="btn-skip-reward" class="btn-secondary rounded-xl px-4 py-2 text-xs font-medium">
+              跳过选牌 (+15 金币)
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.querySelectorAll('[data-pick-card]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-pick-card');
+          State.deck.push(makeCardInstance(cid));
+          Sound.correct(2);
+          advanceMapStage();
+        });
+      });
+      document.getElementById('btn-skip-reward').addEventListener('click', () => {
+        State.gold += 15;
+        Sound.click();
+        advanceMapStage();
+      });
+    }
+
+    function renderCamp(root) {
+      const healAmt = Math.round(State.maxHp * 0.35);
+      const canBuyRelic = State.gold >= 55 && Object.keys(RELIC_DEFS).some(id => !State.relics.includes(id));
+
+      root.innerHTML = `
+        <section class="surface-card rounded-2xl p-5 space-y-4 animate-in">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold" style="color: var(--success);">数学工坊 · 营火整备</div>
+            <h2 class="text-xl font-bold">整理公式笔记，准备迎战下一层</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">选择一项整备行动后继续前进：</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button id="camp-heal" class="surface-subtle hover:border-[var(--primary)] rounded-xl p-4 text-left space-y-1.5 transition-colors">
+              <div class="font-bold text-sm" style="color: var(--success);">静心休憩</div>
+              <div class="text-xs text-[var(--muted-foreground)]">回复 35% 最大生命值（+${healAmt} HP）。</div>
+            </button>
+            <button id="camp-upgrade" class="surface-subtle hover:border-[var(--primary)] rounded-xl p-4 text-left space-y-1.5 transition-colors">
+              <div class="font-bold text-sm" style="color: var(--primary);">定理强化</div>
+              <div class="text-xs text-[var(--muted-foreground)]">从牌库选择 1 张卡牌永久升级（基础与共鸣数值全面增强）。</div>
+            </button>
+            <button id="camp-remove" class="surface-subtle hover:border-[var(--primary)] rounded-xl p-4 text-left space-y-1.5 transition-colors">
+              <div class="font-bold text-sm" style="color: var(--warning);">精简牌库</div>
+              <div class="text-xs text-[var(--muted-foreground)]">移除 1 张冗余卡牌，提高核心强力卡牌的上手率。</div>
+            </button>
+          </div>
+          ${canBuyRelic ? `
+            <div class="surface-subtle rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs">
+                <span class="font-semibold">工坊额外交易：</span>花费 55 金币锻造 1 件随机「定理遗物」（不消耗整备机会）
+              </div>
+              <button id="camp-buy-relic" class="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold">购买遗物 (-55◈)</button>
+            </div>
+          ` : ''}
+        </section>
+      `;
+
+      document.getElementById('camp-heal').addEventListener('click', () => {
+        State.hp = Math.min(State.maxHp, State.hp + healAmt);
+        Sound.correct(1);
+        advanceMapStage();
+      });
+      document.getElementById('camp-upgrade').addEventListener('click', () => {
+        Sound.click();
+        openDeckModal('upgrade', (uid) => {
+          const card = State.deck.find(c => c.uid === uid);
+          if (card) card.upgraded = (card.upgraded || 0) + 1;
+          advanceMapStage();
+        });
+      });
+      document.getElementById('camp-remove').addEventListener('click', () => {
+        if (State.deck.length <= 5) {
+          alert('牌库至少保留 5 张卡牌！');
+          return;
+        }
+        Sound.click();
+        openDeckModal('remove', (uid) => {
+          State.deck = State.deck.filter(c => c.uid !== uid);
+          advanceMapStage();
+        });
+      });
+      const buyBtn = document.getElementById('camp-buy-relic');
+      if (buyBtn) {
+        buyBtn.addEventListener('click', () => {
+          const avail = Object.keys(RELIC_DEFS).filter(id => !State.relics.includes(id));
+          if (avail.length === 0 || State.gold < 55) return;
+          State.gold -= 55;
+          const rid = avail[Math.floor(Math.random() * avail.length)];
+          State.relics.push(rid);
+          Sound.victory();
+          render();
+        });
+      }
+    }
+
+    function renderEvent(root) {
+      const ev = State.currentEvent;
+      root.innerHTML = `
+        <section class="surface-card rounded-2xl p-5 space-y-4 animate-in">
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold" style="color: var(--primary);">几何奇遇</div>
+            <h2 class="text-xl font-bold">${ev.title}</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${ev.story}</p>
+          </div>
+          <div class="space-y-2.5">
+            ${ev.choices.map((ch, idx) => `
+              <button data-ev-choice="${idx}" class="option-btn w-full rounded-xl px-4 py-3 text-left text-sm font-medium">
+                ${ch.label}
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      document.querySelectorAll('[data-ev-choice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ch = ev.choices[Number(btn.getAttribute('data-ev-choice'))];
+          Sound.click();
+          if (ch.action === 'heal_18') {
+            State.hp = Math.min(State.maxHp, State.hp + 18);
+            advanceMapStage();
+          } else if (ch.action === 'gold_heal') {
+            State.gold += 50;
+            State.hp = Math.min(State.maxHp, State.hp + 10);
+            advanceMapStage();
+          } else if (ch.action === 'upgrade_2') {
+            const upgradable = shuffle(State.deck.filter(c => (c.upgraded || 0) < 2)).slice(0, 2);
+            upgradable.forEach(c => { c.upgraded = (c.upgraded || 0) + 1; });
+            Sound.correct(3);
+            advanceMapStage();
+          } else if (ch.action === 'quiz_relic') {
+            const chapterId = MAP_STAGES[State.stageIndex].chapter;
+            const q = pickQuestionForCard(null, chapterId);
+            openQuizModal(null, null, q, (isRight) => {
+              if (isRight) {
+                const avail = Object.keys(RELIC_DEFS).filter(id => !State.relics.includes(id));
+                if (avail.length > 0) {
+                  State.relics.push(avail[Math.floor(Math.random() * avail.length)]);
+                } else {
+                  State.gold += 60;
+                }
+              } else {
+                State.hp = Math.max(1, State.hp - 8);
+              }
+              advanceMapStage();
+            });
+          }
+        });
+      });
+    }
+
+    function renderEndReport(root) {
+      const won = State.screen === 'victory';
+      const acc = State.stats.totalAnswered > 0
+        ? Math.round((State.stats.totalCorrect / State.stats.totalAnswered) * 100)
+        : 0;
+
+      const topicBars = Object.entries(TOPIC_META).map(([key, meta]) => {
+        const s = State.stats.byTopic[key];
+        const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : null;
+        return `
+          <div class="space-y-1 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-medium">${meta.name}</span>
+              <span class="tabular-nums text-[var(--muted-foreground)]">${s.total > 0 ? `${s.correct}/${s.total} (${pct}%)` : '本局未遇'}</span>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--border);">
+              <div class="h-full rounded-full" style="width: ${pct === null ? 0 : pct}%; background-color: var(${meta.colorVar});"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Find weakest practiced topic for study advice
+      const practiced = Object.entries(State.stats.byTopic).filter(([, s]) => s.total > 0);
+      let advice = '继续保持刷题与几何直觉的结合！';
+      if (practiced.length > 0) {
+        practiced.sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total));
+        const [weakKey, weakStat] = practiced[0];
+        if (weakStat.correct / weakStat.total < 0.8) {
+          advice = `建议重点复盘「${TOPIC_META[weakKey].name}」，可先点击下方错题本把相关题目重练巩固一遍。`;
+        } else {
+          advice = '你在三角函数与平面向量各模块表现都非常扎实，建议挑战「高考实战强度」进一步提速！';
+        }
+      }
+
+      root.innerHTML = `
+        <section class="surface-card rounded-2xl p-5 sm:p-6 space-y-5 animate-in">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold" style="color: ${won ? 'var(--success)' : 'var(--error)'};">
+              ${won ? '秘境通关 · 几何大师' : '冒险止步 · 复盘再战'}
+            </div>
+            <h2 class="text-2xl font-bold">${won ? '恭喜击败欧拉守卫！' : '虽败犹荣，知识已经沉淀'}</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">${advice}</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="surface-subtle rounded-xl p-3">
+              <div class="text-xl font-bold tabular-nums" style="color: var(--primary);">${acc}%</div>
+              <div class="text-xs text-[var(--muted-foreground)]">总正确率 (${State.stats.totalCorrect}/${State.stats.totalAnswered})</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-3">
+              <div class="text-xl font-bold tabular-nums" style="color: var(--warning);">${State.stats.maxCombo}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">最高共鸣连击</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-3">
+              <div class="text-xl font-bold tabular-nums" style="color: var(--success);">${State.relics.length}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">收集定理遗物</div>
+            </div>
+          </div>
+
+          <div class="surface-subtle rounded-xl p-4 space-y-3">
+            <div class="font-semibold text-sm">高中数学各模块掌握度报告</div>
+            <div class="space-y-2.5">${topicBars}</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="end-restart" class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold">开启新一局</button>
+            <button id="end-mistakes" class="btn-secondary rounded-xl px-4 py-2.5 text-sm font-medium">复盘错题手账 (${State.mistakes.length})</button>
+            <button id="end-home" class="btn-secondary rounded-xl px-4 py-2.5 text-sm font-medium">返回主界面</button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('end-restart').addEventListener('click', () => { Sound.click(); resetRun(State.difficulty); });
+      document.getElementById('end-mistakes').addEventListener('click', () => { Sound.click(); openMistakesModal(); });
+      document.getElementById('end-home').addEventListener('click', () => { Sound.click(); State.screen = 'title'; render(); });
+    }
+
+    /* =========================================================================
+       11. GLOBAL HUD EVENTS & INIT
+       ========================================================================= */
+    document.getElementById('btn-deck').addEventListener('click', () => { Sound.click(); openDeckModal('view'); });
+    document.getElementById('btn-formulas').addEventListener('click', () => { Sound.click(); openFormulaModal(); });
+    document.getElementById('btn-mistakes').addEventListener('click', () => { Sound.click(); openMistakesModal(); });
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      const on = Sound.toggle();
+      e.currentTarget.textContent = `音效: ${on ? '开' : '关'}`;
+      if (on) Sound.click();
+    });
+
+    // Close modal on backdrop click (only for non-quiz modals)
+    document.getElementById('modal-root').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget && !document.getElementById('quiz-hint') && !document.getElementById('quiz-continue')) {
+        closeModal();
+      }
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
